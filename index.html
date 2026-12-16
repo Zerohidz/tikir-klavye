@@ -99,9 +99,38 @@ h1 em,h2 em{font-style:normal;background:linear-gradient(90deg,var(--amber),var(
 .lenshint{text-align:center;margin-top:-18px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
 @media(max-width:720px){.copy{top:12vh}.pics{inset:auto 0 12vh;aspect-ratio:4/3}.finish button{padding:9px 11px;font-size:13px}}
 
+.copy>*{animation:rise 1s cubic-bezier(.2,.7,.2,1) both}
+.copy>*:nth-child(2){animation-delay:.12s}.copy>*:nth-child(3){animation-delay:.24s}
+@keyframes rise{from{opacity:0;transform:translateY(28px);filter:blur(6px)}}
+
+/* ---------- close-up loops: swipeable rail ---------- */
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:min(78vw,440px);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin:48px -6vw 0;padding:0 6vw 8px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.clip{position:relative;scroll-snap-align:center;aspect-ratio:1;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:#0c0c0e}
+.clip video,.clip img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.clip figcaption{position:absolute;left:14px;right:14px;bottom:14px;padding:12px 14px;border-radius:16px;font-size:15px;font-weight:700}
+.clip figcaption small{display:block;color:#cfccd6;font-weight:500;font-size:13px;margin-top:3px}
+.railnav{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
+.railnav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);font-size:18px;cursor:pointer}
+.railnav button:hover{background:rgba(255,255,255,.12)}
+@media(max-width:720px){.rail{grid-auto-columns:86vw;margin:36px -5vw 0;padding:0 5vw 8px}.railnav{display:none}}
+
+/* ---------- configurator ---------- */
+.cfg{display:grid;grid-template-columns:1.6fr 1fr;gap:24px;margin-top:48px;align-items:center}
+.cfg .view{position:relative;aspect-ratio:4/3;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:#0c0c0e}
+.cfg .view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .45s}
+.cfg .panel{padding:28px;display:grid;gap:22px}
+.cfg .lbl{margin:0 0 10px}
+.cfg .name{font-family:var(--display);font-size:clamp(22px,2.4vw,30px);line-height:1.1}
+.cfg .name small{display:block;font:500 14px var(--body);color:var(--mute);margin-top:6px}
+.cap3{width:22px;height:14px;border-radius:4px;display:inline-flex;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
+.cap3 i{flex:1}
+@media(max-width:900px){.cfg{grid-template-columns:1fr;gap:14px}.cfg .view{position:sticky;top:78px;z-index:2;box-shadow:0 20px 40px -10px #000}.cfg .panel{padding:20px;gap:16px}.cfg .chips span{padding:8px 12px;font-size:13px}}
+
 /* ---------- explode player ---------- */
 .player{position:relative;margin-top:48px;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);aspect-ratio:16/10;background:#0c0c0e}
 .player video,.player img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.legend{display:none}
 .player video{opacity:0;transition:opacity .25s}
 .player video.on{opacity:1}
 .play{position:absolute;left:24px;bottom:24px;z-index:3}
@@ -111,7 +140,8 @@ h1 em,h2 em{font-style:normal;background:linear-gradient(90deg,var(--amber),var(
 .tag::before{content:"";position:absolute;left:-30px;top:50%;width:26px;height:1px;background:linear-gradient(270deg,rgba(255,255,255,.7),transparent)}
 .tag small{font-weight:500;color:var(--mute)}
 .tag b{font-family:var(--display);font-size:10px;color:var(--amber)}
-@media(max-width:720px){.tag{font-size:10px;padding:4px 8px;left:auto!important;right:8px}.tag::before{display:none}.tag small{display:none}.tag b{display:none}.play{left:10px;bottom:10px;padding:9px 14px;font-size:13px}}
+@media(max-width:720px){.player{aspect-ratio:4/5}.tag{padding:0;width:24px;height:24px;justify-content:center;transform:translate(-50%,-50%)!important;margin-left:-22px}.tag.on{opacity:1}.tag::before{display:none}.tag small,.tag span{display:none}.tag b{font-size:10px}
+  .legend{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;margin-top:16px;font-size:13px;color:#cfccd6;list-style:none;padding:0}.legend b{font-family:var(--display);font-size:10px;color:var(--amber);margin-right:6px}.play{left:10px;bottom:10px;padding:9px 14px;font-size:13px}}
 
 /* ---------- content ---------- */
 main{position:relative;z-index:3}
@@ -213,8 +243,6 @@ footer{position:relative;z-index:3;padding:60px 6vw;border-top:1px solid var(--l
 .full .cap h3{font-size:clamp(24px,3vw,40px);margin-bottom:8px}
 .full .cap p{color:#cfccd6;line-height:1.5}
 @media(max-width:720px){.full img{max-height:none;aspect-ratio:4/3}.full .cap{position:relative;left:auto;bottom:auto;margin:-40px 16px 0;max-width:none}}
-.preview{position:relative;border-radius:20px;overflow:hidden;background:radial-gradient(120% 90% at 50% 30%,#1b1a22,#0b0b0f 70%);border:1px solid var(--line);aspect-ratio:16/10}
-.preview img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s}
 .ergo{display:grid;grid-template-columns:1.5fr 1fr;gap:16px;margin-top:48px}
 .ergo .shot{min-height:100%}
 .ergo ul{list-style:none;padding:0;display:grid;gap:12px}
@@ -247,8 +275,8 @@ footer{position:relative;z-index:3;padding:60px 6vw;border-top:1px solid var(--l
   <a class="l" href="#ozellikler">Özellikler</a>
   <a class="l" href="#katmanlar">Katmanlar</a>
   <a class="l" href="#ergonomi">Ergonomi</a>
-  <a class="l" href="#paketler">Paketler</a>
-  <a class="btn" href="#sira">Sıraya gir</a>
+  <a class="l" href="#tasarla">Tasarla</a>
+    <a class="btn" href="#sira">Sıraya gir</a>
 </nav>
 
 <div id="top"></div>
@@ -325,6 +353,7 @@ footer{position:relative;z-index:3;padding:60px 6vw;border-top:1px solid var(--l
       <video id="vClose" muted playsinline preload="none" src="img/assemble.mp4" aria-label="Katmanların birleşmesi"></video>
       <button class="btn play" id="play" type="button">Parçala ↗</button>
     </div>
+    <ol class="legend" id="legend"></ol>
   </section>
 
   <section id="ergonomi">
@@ -348,24 +377,46 @@ footer{position:relative;z-index:3;padding:60px 6vw;border-top:1px solid var(--l
       <div class="kicker">Yakından</div>
       <h2 class="big">Her detay <em>elinin altında.</em></h2>
     </div>
-    <div class="gallery">
-      <figure class="shot big reveal"><img src="img/macro.webp" alt="Ana sıra tuşlarının yakın çekimi, F tuşunda kabartma" loading="lazy"><figcaption class="glass">Küresel çukur tuşlar<small>Türkçe baskı, F ve J'de kabartma</small></figcaption></figure>
-      <figure class="shot reveal"><img src="img/switch.webp" alt="Tuşları sökülmüş switch'ler" loading="lazy"><figcaption class="glass">Hot-swap switch<small>MX uyumlu, lehimsiz değiştir</small></figcaption></figure>
-      <figure class="shot reveal"><img src="img/top.webp" alt="İki yarının masadan üstten görünümü" loading="lazy"><figcaption class="glass">Kolonlu dizilim<small>35 tuş / yarı</small></figcaption></figure>
+    <div class="rail" id="rail">
+      <figure class="clip"><img src="img/loop_switch.webp" alt=""><video data-src="img/loop_switch.mp4" muted loop playsinline preload="none" aria-label="Tuş, switch'in üstünden kalkıyor"></video><figcaption class="glass">Hot-swap switch<small>Lehimsiz değiştir, MX uyumlu</small></figcaption></figure>
+      <figure class="clip"><img src="img/loop_macro.webp" alt=""><video data-src="img/loop_macro.mp4" muted loop playsinline preload="none" aria-label="Ana sıra tuşlarının yakın çekimi"></video><figcaption class="glass">Küresel çukur tuşlar<small>Türkçe baskı, F ve J'de kabartma</small></figcaption></figure>
+      <figure class="clip"><img src="img/loop_thumb.webp" alt=""><video data-src="img/loop_thumb.mp4" muted loop playsinline preload="none" aria-label="Başparmak kümesi etrafında dönen kamera"></video><figcaption class="glass">Başparmak kümesi<small>Boşluk ve Enter en güçlü parmakta</small></figcaption></figure>
+      <figure class="clip"><img src="img/loop_trrs.webp" alt=""><video data-src="img/loop_trrs.mp4" muted loop playsinline preload="none" aria-label="TRRS girişi ve kablo"></video><figcaption class="glass">TRRS bağlantı<small>Yarılar arası örgülü kablo</small></figcaption></figure>
+      <figure class="clip"><img src="img/macro.webp" alt="F ve G tuşlarının makro çekimi" loading="lazy"><figcaption class="glass">Doku<small>Mat PBT yüzey</small></figcaption></figure>
+      <figure class="clip"><img src="img/top.webp" alt="İki yarının üstten görünümü" loading="lazy"><figcaption class="glass">Kolonlu dizilim<small>35 tuş / yarı</small></figcaption></figure>
+    </div>
+    <div class="railnav"><button type="button" data-d="-1" aria-label="Önceki">←</button><button type="button" data-d="1" aria-label="Sonraki">→</button></div>
+  </section>
+
+  <section id="tasarla">
+    <div class="reveal">
+      <div class="kicker">Kendininkini yap</div>
+      <h2 class="big">Beş kasa.<br><em>Üç tuş takımı.</em></h2>
+      <p class="lead" style="margin:0">Hangi kombinasyonun üretileceğine taleplere bakarak karar vereceğiz. Seçimin forma da işlenir.</p>
+    </div>
+    <div class="cfg">
+      <div class="view reveal"><img id="cfgA" src="img/cfg_grafit_fildisi.webp" alt="Seçilen kombinasyonla İKİZ"><img id="cfgB" alt="" style="opacity:0"></div>
+      <div class="panel glass reveal">
+        <div class="name" id="cfgName">Grafit · Fildişi<small>Siyah anodize kasa, krem tuşlar, kehribar vurgu</small></div>
+        <fieldset><legend class="lbl">Kasa</legend><div class="chips" id="cfgCase">
+          <label><input type="radio" name="c_case" value="grafit" checked><span><i class="sw" style="background:#2a2a31"></i>Grafit</span></label>
+          <label><input type="radio" name="c_case" value="bambu"><span><i class="sw" style="background:linear-gradient(135deg,#d8b27c,#a87a45)"></i>Bambu</span></label>
+          <label><input type="radio" name="c_case" value="beyaz"><span><i class="sw" style="background:#f2f0ec"></i>Beyaz</span></label>
+          <label><input type="radio" name="c_case" value="metal"><span><i class="sw" style="background:linear-gradient(135deg,#e5e7ea,#8d9096)"></i>Metal</span></label>
+          <label><input type="radio" name="c_case" value="duman"><span><i class="sw" style="background:linear-gradient(135deg,#7a7f88,#2b2e35)"></i>Duman</span></label>
+        </div></fieldset>
+        <fieldset><legend class="lbl">Tuş takımı</legend><div class="chips" id="cfgCaps">
+          <label><input type="radio" name="c_caps" value="fildisi" checked><span><i class="cap3"><i style="background:#ece6da"></i><i style="background:#3b3a40"></i><i style="background:#ff9a2e"></i></i>Fildişi</span></label>
+          <label><input type="radio" name="c_caps" value="gece"><span><i class="cap3"><i style="background:#2e2f34"></i><i style="background:#1c1d21"></i><i style="background:#ff6b4a"></i></i>Gece</span></label>
+          <label><input type="radio" name="c_caps" value="adacayi"><span><i class="cap3"><i style="background:#d0d8c0"></i><i style="background:#66745a"></i><i style="background:#e9c47c"></i></i>Adaçayı</span></label>
+        </div></fieldset>
+        <a class="btn" href="#sira" id="cfgGo">Bu kombinasyonla sıraya gir →</a>
+      </div>
     </div>
   </section>
 
   <figure class="full reveal">
     <img src="img/life.webp" alt="Masada duran İKİZ split klavye" loading="lazy">
-    <figcaption class="cap glass"><h3>Masanda böyle durur.</h3><p>Omuz genişliğinde iki yarı. Arada kahven, defterin, ya da hiçbir şey.</p></figcaption>
-  </figure>
-      <figure class="shot reveal"><img src="img/top.webp" alt="İki yarının üstten görünümü" loading="lazy"><figcaption class="glass">Kolonlu dizilim<small>35 tuş / yarı</small></figcaption></figure>
-      <figure class="shot reveal"><img src="img/exploded.webp" alt="Katmanlarına ayrılmış klavye" loading="lazy"><figcaption class="glass">Altı katman<small>Kasa → tuş takımı</small></figcaption></figure>
-    </div>
-  </section>
-
-  <figure class="full reveal">
-    <img src="img/hero.webp" alt="Masada duran İKİZ split klavye" loading="lazy">
     <figcaption class="cap glass"><h3>Masanda böyle durur.</h3><p>Omuz genişliğinde iki yarı. Arada kahven, defterin, ya da hiçbir şey.</p></figcaption>
   </figure>
 
@@ -458,16 +509,24 @@ footer{position:relative;z-index:3;padding:60px 6vw;border-top:1px solid var(--l
             </fieldset>
           </div>
 
-          <fieldset><legend>Kasa</legend>
-            <div class="preview"><img id="renkimg" src="img/hero_grafit.webp" alt="Seçilen kasayla İKİZ" loading="lazy"></div>
-            <div class="chips" id="colors">
-              <label><input type="radio" name="renk" value="grafit" checked><span><i class="sw" style="background:#2a2a31"></i>Grafit</span></label>
-              <label><input type="radio" name="renk" value="bambu"><span><i class="sw" style="background:linear-gradient(135deg,#d8b27c,#a87a45)"></i>Bambu</span></label>
-              <label><input type="radio" name="renk" value="beyaz"><span><i class="sw" style="background:#f2f0ec"></i>Parlak beyaz</span></label>
-              <label><input type="radio" name="renk" value="metal"><span><i class="sw" style="background:linear-gradient(135deg,#e5e7ea,#8d9096)"></i>Metal</span></label>
-              <label><input type="radio" name="renk" value="duman"><span><i class="sw" style="background:linear-gradient(135deg,#7a7f88,#2b2e35)"></i>Şeffaf duman</span></label>
-            </div>
-          </fieldset>
+          <div class="row">
+            <fieldset><legend>Kasa</legend>
+              <div class="chips">
+                <label><input type="radio" name="renk" value="grafit" checked><span>Grafit</span></label>
+                <label><input type="radio" name="renk" value="bambu"><span>Bambu</span></label>
+                <label><input type="radio" name="renk" value="beyaz"><span>Beyaz</span></label>
+                <label><input type="radio" name="renk" value="metal"><span>Metal</span></label>
+                <label><input type="radio" name="renk" value="duman"><span>Duman</span></label>
+              </div>
+            </fieldset>
+            <fieldset><legend>Tuş rengi</legend>
+              <div class="chips">
+                <label><input type="radio" name="tus_renk" value="fildisi" checked><span>Fildişi</span></label>
+                <label><input type="radio" name="tus_renk" value="gece"><span>Gece</span></label>
+                <label><input type="radio" name="tus_renk" value="adacayi"><span>Adaçayı</span></label>
+              </div>
+            </fieldset>
+          </div>
 
           <fieldset><legend>Bu klavyeye en fazla ne öderdin? <small>(dürüst ol, fiyatı bu belirleyecek)</small></legend>
             <div class="range"><input type="range" id="fiyat" name="fiyat" min="1500" max="12000" step="250" value="4500" aria-describedby="fiyatout"><output id="fiyatout" for="fiyat">4.500 ₺</output></div>
@@ -531,10 +590,6 @@ const out = document.getElementById('fiyatout'), rng = document.getElementById('
 const fmt = v => Number(v).toLocaleString('tr-TR') + ' ₺' + (v == rng.max ? '+' : '');
 rng.oninput = () => out.textContent = fmt(rng.value);
 document.querySelectorAll('[data-pack]').forEach(a => a.addEventListener('click', () => { f.querySelector(`input[name=paket][value=${a.dataset.pack}]`).checked = true; }));
-const renkimg = document.getElementById('renkimg');
-document.querySelectorAll('input[name=renk]').forEach(r => r.addEventListener('change', () => {
-  const im = new Image(); im.src = `img/hero_${r.value}.webp`; renkimg.style.opacity = .2; im.onload = () => { renkimg.src = im.src; renkimg.style.opacity = 1; };
-}));
 
 f.addEventListener('submit', async e => {
   e.preventDefault(); err.textContent = '';
@@ -581,21 +636,24 @@ let i = 0; const auto = reduced ? 0 : setInterval(() => { if (document.hidden ||
 
 // ---------- explode player: click to take apart / put back together ----------
 const TAGS = [['Kasa', 'tek parça, yuvarlatılmış'], ['Devre kartı', '35 tuş / yarı'], ['Kontrolcü', 'USB-C · QMK / VIA'], ['Plaka', "switch'leri sabitler"], ['Switch', 'MX uyumlu, hot-swap'], ['Tuş takımı', 'Türkçe Q / F']];
+const MOB = matchMedia('(max-width: 720px)').matches, X = MOB ? '_m' : '';
 const player = document.getElementById('player'), vO = document.getElementById('vOpen'), vC = document.getElementById('vClose'), btn = document.getElementById('play'), poster = document.getElementById('poster');
-const tags = TAGS.map(([t, s], n) => { const el = document.createElement('div'); el.className = 'tag glass'; el.innerHTML = `<b>0${n + 1}</b>${t} <small>${s}</small>`; player.append(el); return el; });
+vO.src = `img/explode${X}.mp4`; vC.src = `img/assemble${X}.mp4`; poster.src = `img/ex_first${X}.webp`;
+document.getElementById('legend').innerHTML = TAGS.map(([t], n) => `<li><b>0${n + 1}</b>${t}</li>`).join('');
+const tags = TAGS.map(([t, s], n) => { const el = document.createElement('div'); el.className = 'tag glass'; el.innerHTML = `<b>0${n + 1}</b><span>${t}</span> <small>${s}</small>`; player.append(el); return el; });
 let L = null;
 // labels.json = projected layer anchors at the last frame, bottom layer first; keep tags at least one tag-height apart
-const place = () => { if (!L) return; const h = player.clientHeight, gap = innerWidth < 720 ? 22 : 46; let prev = 1e9;
+const place = () => { if (!L) return; const h = player.clientHeight, gap = MOB ? 28 : 46; let prev = 1e9;
   tags.forEach((el, n) => { const y = prev = Math.min(L[n][1] * h, prev - gap); el.style.left = `calc(${L[n][0] * 100}% + 34px)`; el.style.top = y + 'px'; }); };
-fetch('img/labels.json').then(r => r.json()).then(j => { L = j; place(); }); addEventListener('resize', place);
+fetch(`img/labels${X}.json`).then(r => r.json()).then(j => { L = j; place(); }); addEventListener('resize', place);
 let open = false, busy = false;
 const showTags = on => tags.forEach((el, n) => setTimeout(() => el.classList.toggle('on', on), on ? n * 90 : 0));
 async function toggle() {
   if (busy) return; busy = true; const v = open ? vC : vO, o = open ? vO : vC;
   showTags(false); btn.textContent = open ? 'Birleşiyor…' : 'Parçalanıyor…';
-  if (reduced) { poster.src = open ? 'img/ex_first.webp' : 'img/ex_last.webp'; return done(); }
+  if (reduced) { poster.src = `img/ex_${open ? 'first' : 'last'}${X}.webp`; return done(); }
   v.currentTime = 0;
-  try { await v.play(); } catch { poster.src = open ? 'img/ex_first.webp' : 'img/ex_last.webp'; return done(); }
+  try { await v.play(); } catch { poster.src = `img/ex_${open ? 'first' : 'last'}${X}.webp`; return done(); }
   v.classList.add('on'); o.classList.remove('on'); v.onended = done;
 }
 function done() { open = !open; busy = false; btn.textContent = open ? 'Birleştir ↙' : 'Parçala ↗'; if (open) showTags(true); }
@@ -603,6 +661,30 @@ btn.onclick = toggle;
 // preload when near, play once on first view: the page moves without scroll-scrubbing
 new IntersectionObserver((es, ob) => es.forEach(e => { if (e.isIntersecting) { vO.preload = vC.preload = 'auto'; vO.load(); vC.load(); ob.disconnect(); } }), { rootMargin: '600px' }).observe(player);
 new IntersectionObserver((es, ob) => es.forEach(e => { if (e.isIntersecting && !open) { setTimeout(toggle, 400); ob.disconnect(); } }), { threshold: .6 }).observe(player);
+
+// ---------- close-up loops: play only what's on screen ----------
+const vis = new IntersectionObserver(es => es.forEach(e => { const v = e.target;
+  if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause(); }), { threshold: .35 });
+document.querySelectorAll('.clip video').forEach(v => { v.addEventListener('playing', () => v.previousElementSibling.style.opacity = 0); vis.observe(v); });
+const rail = document.getElementById('rail');
+document.querySelectorAll('.railnav button').forEach(b => b.onclick = () => rail.scrollBy({ left: b.dataset.d * rail.firstElementChild.offsetWidth * 1.05, behavior: 'smooth' }));
+
+// ---------- configurator: crossfade between pre-rendered case x keycap combos ----------
+const CASES = { grafit: 'Siyah anodize kasa', bambu: 'Doğal bambu kasa', beyaz: 'Parlak beyaz kasa', metal: 'Fırçalanmış alüminyum kasa', duman: 'Şeffaf duman kasa' };
+const CAPS = { fildisi: ['Fildişi', 'krem tuşlar, kehribar vurgu'], gece: ['Gece', 'koyu tuşlar, mercan vurgu'], adacayi: ['Adaçayı', 'yeşil tonlar, tereyağı vurgu'] };
+const cap = s => s[0].toLocaleUpperCase('tr') + s.slice(1);
+let front = document.getElementById('cfgA'), back = document.getElementById('cfgB');
+const val = n => document.querySelector(`input[name=${n}]:checked`).value;
+document.querySelectorAll('input[name=c_case],input[name=c_caps]').forEach(r => r.addEventListener('change', () => {
+  const c = val('c_case'), k = val('c_caps'), im = back;
+  im.onload = () => { im.style.opacity = 1; front.style.opacity = 0; [front, back] = [im, front]; };
+  im.src = `img/cfg_${c}_${k}.webp`;
+  document.getElementById('cfgName').innerHTML = `${cap(c)} · ${CAPS[k][0]}<small>${CASES[c]}, ${CAPS[k][1]}</small>`;
+}));
+document.getElementById('cfgGo').onclick = () => {
+  document.querySelector(`input[name=renk][value=${val('c_case')}]`).checked = true;
+  document.querySelector(`input[name=tus_renk][value=${val('c_caps')}]`).checked = true;
+};
 
 // ---------- Glassen lens (desktop only): elastic glass orb refracting a Ğ ----------
 (async () => {
