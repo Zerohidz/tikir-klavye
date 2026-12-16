@@ -4,20 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>İKİZ: Türkçe için yapılmış split klavye · Sıraya gir</title>
-<meta name="description" content="70 tuşlu, kolonlu dizilimli, Türkçe Q ve F için ayarlanmış ergonomik split klavye. İlk üretim için ön talep listesi.">
+<meta name="description" content="Omuzlar açık, bilekler düz, serçe parmak rahat. Katlanır tenting ayaklı, Türkçe Q ve F hazır ergonomik split klavye. İlk üretim için ön talep açık.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#09090c">
 <meta property="og:title" content="İKİZ: İki yarı. Tek ritim.">
 <meta property="og:description" content="Türkçe için yapılmış split klavye. Ön talep açık.">
-<meta property="og:image" content="img/hero_grafit.webp">
+<meta property="og:image" content="img/hero_bambu.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glassen@0.2.0/dist/style.css">
-<link rel="preload" as="image" href="img/hero_grafit.webp">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/hero_bambu.webp">
 <style>
 :root{
-  --bg:#09090c; --ink:#f3f1ec; --mute:#9b98a3; --line:rgba(255,255,255,.12);
+  --bg:#09090c; --ink:#f5f3ee; --soft:#dedbe4; --mute:#b3afbd; --line:rgba(255,255,255,.13);
   --amber:#ffb547; --coral:#ff6b4a; --mint:#7cf2c9;
   --r:26px;
   --display:'Unbounded',system-ui,sans-serif; --body:'Manrope',system-ui,sans-serif;
@@ -27,194 +26,226 @@ html{scroll-behavior:smooth;background:var(--bg)}
 body{font-family:var(--body);color:var(--ink);background:var(--bg);overflow-x:hidden;-webkit-font-smoothing:antialiased}
 ::selection{background:var(--amber);color:#000}
 a{color:inherit}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+img,video{display:block}
 
-/* ---------- background ---------- */
-
+/* ---------- atmosphere ---------- */
 .blobs{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
-.blobs i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.38;animation:drift 22s ease-in-out infinite alternate}
+.blobs i{position:absolute;border-radius:50%;filter:blur(100px);opacity:.28;animation:drift 22s ease-in-out infinite alternate}
 .blobs i:nth-child(1){width:46vw;height:46vw;left:-12vw;top:-10vw;background:#5b3cff}
 .blobs i:nth-child(2){width:38vw;height:38vw;right:-10vw;top:30vh;background:var(--coral);animation-delay:-8s}
-.blobs i:nth-child(3){width:34vw;height:34vw;left:30vw;bottom:-18vw;background:var(--amber);opacity:.22;animation-delay:-14s}
+.blobs i:nth-child(3){width:34vw;height:34vw;left:30vw;bottom:-18vw;background:var(--amber);opacity:.18;animation-delay:-14s}
 @keyframes drift{to{transform:translate(6vw,-4vw) scale(1.15)}}
-.grain{position:fixed;inset:-50%;z-index:50;pointer-events:none;opacity:.06;
+.grain{position:fixed;inset:-50%;z-index:50;pointer-events:none;opacity:.05;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   animation:grain 1s steps(4) infinite}
 @keyframes grain{50%{transform:translate(3%,-2%)}}
 
 /* ---------- glass ---------- */
-.glass{
-  position:relative;
-  background:linear-gradient(140deg,rgba(255,255,255,.11),rgba(255,255,255,.025) 60%);
+.glass{position:relative;
+  background:linear-gradient(140deg,rgba(255,255,255,.11),rgba(255,255,255,.03) 60%);
   -webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);
   border:1px solid var(--line);border-radius:var(--r);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(255,255,255,.06),inset 0 0 30px rgba(255,255,255,.03),0 30px 80px -30px rgba(0,0,0,.7);
-}
-.glass::before{ /* specular rim */
-  content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
-  background:linear-gradient(135deg,rgba(255,255,255,.55),transparent 35%,transparent 65%,rgba(255,255,255,.18));
-  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
-}
-/* Chromium only: real refraction of what's behind (liquid glass). Other browsers keep the blur above. */
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(255,255,255,.06),0 30px 80px -30px rgba(0,0,0,.7)}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+  background:linear-gradient(135deg,rgba(255,255,255,.5),transparent 35%,transparent 65%,rgba(255,255,255,.16));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.dark{background:rgba(10,10,14,.62)}          /* glass over photos: text must stay readable */
 .chromium .liquid{-webkit-backdrop-filter:url(#liquid) blur(6px) saturate(180%);backdrop-filter:url(#liquid) blur(6px) saturate(180%)}
 
-/* ---------- nav ---------- */
-nav{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:40;display:flex;align-items:center;gap:6px;padding:7px 7px 7px 20px;border-radius:999px;width:max-content;max-width:calc(100vw - 24px)}
-nav .logo{font-family:var(--display);font-weight:800;letter-spacing:.04em;font-size:15px;margin-right:14px;text-decoration:none}
-nav .logo b{color:var(--amber)}
-nav a.l{font-size:14px;color:var(--mute);text-decoration:none;padding:9px 12px;border-radius:999px;transition:.2s}
-nav a.l:hover{color:var(--ink);background:rgba(255,255,255,.06)}
-.btn{display:inline-flex;align-items:center;gap:8px;font:700 14px var(--body);color:#140c00;text-decoration:none;border:0;cursor:pointer;
-  padding:12px 20px;border-radius:999px;background:linear-gradient(180deg,#ffd187,var(--amber));
+/* ---------- type + buttons ---------- */
+h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.02em;line-height:.98}
+h1 em,h2 em{font-style:normal;background:linear-gradient(90deg,var(--amber),var(--coral));-webkit-background-clip:text;background-clip:text;color:transparent}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--amber);margin-bottom:16px}
+h2.big{font-size:clamp(36px,5.2vw,76px);margin-bottom:22px}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--soft);line-height:1.55;max-width:640px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:700 15px var(--body);color:#140c00;text-decoration:none;border:0;cursor:pointer;
+  padding:14px 22px;border-radius:999px;background:linear-gradient(180deg,#ffd187,var(--amber));
   box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 8px 30px -6px rgba(255,181,71,.6);transition:transform .2s,box-shadow .2s}
 .btn:hover{transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 14px 40px -6px rgba(255,181,71,.8)}
-.btn.ghost{color:var(--ink);background:rgba(255,255,255,.06);box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
-@media(max-width:720px){nav a.l{display:none}}
+.btn.ghost{color:var(--ink);background:rgba(20,20,26,.72);box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
 
-/* ---------- hero: still render, idle drift, finish chips ---------- */
-#hero{position:relative;height:100svh;min-height:560px;overflow:hidden;padding:0;max-width:none}
-.pics{position:absolute;inset:26vh 0 0;overflow:hidden}
-.pics img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 58%;opacity:0;transition:opacity .9s ease;animation:kb 26s ease-in-out infinite alternate}
+/* ---------- nav ---------- */
+nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:40;display:flex;align-items:center;gap:4px;padding:7px 7px 7px 20px;border-radius:999px;width:max-content;max-width:calc(100vw - 24px)}
+nav .logo{font-family:var(--display);font-weight:800;letter-spacing:.04em;font-size:15px;margin-right:12px;text-decoration:none}
+nav .logo b{color:var(--amber)}
+nav a.l{font-size:14px;color:var(--soft);text-decoration:none;padding:9px 12px;border-radius:999px;transition:.2s}
+nav a.l:hover{color:var(--ink);background:rgba(255,255,255,.07)}
+nav .btn{padding:11px 18px;font-size:14px}
+@media(max-width:760px){nav a.l{display:none}}
+
+/* ---------- hero ---------- */
+#hero{position:relative;height:100svh;min-height:600px;overflow:hidden}
+.pics{position:absolute;inset:30vh 0 0;overflow:hidden}
+.pics img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 58%;opacity:0;transition:opacity 1s ease;animation:kb 26s ease-in-out infinite alternate}
 .pics img.on{opacity:1}
-@keyframes kb{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.09) translate(-1.5%,-1%)}}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.09) translate(-1.5%,-1%)}}
 .pics::after{content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(180deg,var(--bg),rgba(9,9,12,0) 30%,transparent 70%,rgba(9,9,12,.9)),
+  background:linear-gradient(180deg,var(--bg),rgba(9,9,12,0) 32%,transparent 70%,rgba(9,9,12,.92)),
   linear-gradient(105deg,transparent 40%,rgba(255,230,190,.07) 50%,transparent 60%) 0 0/300% 100%;animation:sweep 9s ease-in-out infinite}
 @keyframes sweep{from{background-position:0 0,120% 0}to{background-position:0 0,-120% 0}}
-.copy{position:absolute;top:11vh;left:0;right:0;text-align:center;padding:0 6vw}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);padding:8px 14px;border-radius:999px}
+.copy{position:absolute;top:10vh;left:0;right:0;text-align:center;padding:0 6vw;z-index:2}
+.copy::before{content:"";position:absolute;inset:-6vh 10vw -4vh;z-index:-1;background:radial-gradient(closest-side,rgba(9,9,12,.85),rgba(9,9,12,.55) 60%,transparent);pointer-events:none}
+.copy>*{animation:rise 1s cubic-bezier(.2,.7,.2,1) both}
+.copy>*:nth-child(2){animation-delay:.1s}.copy>*:nth-child(3){animation-delay:.2s}.copy>*:nth-child(4){animation-delay:.3s}
+@keyframes rise{from{opacity:0;transform:translateY(28px);filter:blur(6px)}}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--soft);padding:8px 14px;border-radius:999px}
 .eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 12px var(--mint);animation:pulse 1.6s infinite}
 @keyframes pulse{50%{opacity:.3}}
-h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.02em;line-height:.95}
-h1{font-size:clamp(44px,6.4vw,96px);margin:20px 0 12px;
-  background:linear-gradient(180deg,#fff 30%,#a9a4b6);-webkit-background-clip:text;background-clip:text;color:transparent}
-h1 em,h2 em{font-style:normal;background:linear-gradient(90deg,var(--amber),var(--coral));-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{font-size:clamp(16px,1.6vw,20px);color:#cfccd6;line-height:1.5;max-width:620px;margin:0 auto}
-.finish{position:absolute;left:50%;bottom:5vh;transform:translateX(-50%);display:flex;gap:6px;padding:6px;border-radius:999px;max-width:calc(100vw - 24px);overflow-x:auto;scrollbar-width:none}
-.finish button{display:flex;align-items:center;gap:8px;font:600 14px var(--body);color:var(--mute);background:none;border:0;padding:10px 14px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:.2s}
-.finish button[aria-pressed=true]{color:var(--ink);background:rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+h1{font-size:clamp(46px,6.6vw,100px);margin:18px 0 14px;background:linear-gradient(180deg,#fff 30%,#b6b1c2);-webkit-background-clip:text;background-clip:text;color:transparent}
+.copy .lead{margin:0 auto;text-shadow:0 2px 20px rgba(0,0,0,.6)}
+.ctas{display:flex;gap:10px;justify-content:center;margin-top:24px;flex-wrap:wrap}
+.finish{position:absolute;left:50%;bottom:4.5vh;transform:translateX(-50%);display:flex;gap:4px;padding:6px;border-radius:999px;z-index:2}
+.finish button{display:flex;align-items:center;gap:8px;font:600 14px var(--body);color:var(--soft);background:none;border:0;padding:10px 16px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:.2s}
+.finish button[aria-pressed=true]{color:var(--ink);background:rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
 .finish button:focus-visible{outline:2px solid var(--amber)}
-.lensbox .goop-orb>canvas{-webkit-mask:radial-gradient(closest-side,#000 38%,transparent 49%);mask:radial-gradient(closest-side,#000 38%,transparent 49%)}
-.lensbox{position:absolute;width:170px;right:5vw;top:12vh;z-index:2}
-.lenshint{text-align:center;margin-top:-18px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
-@media(max-width:720px){.copy{top:12vh}.pics{inset:auto 0 12vh;aspect-ratio:4/3}.finish button{padding:9px 11px;font-size:13px}}
+.sw{width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);flex:none}
+@media(max-width:720px){.copy{top:11vh}.pics{inset:auto 0 10vh;aspect-ratio:4/3}.pics img{object-position:50% 60%}.ctas .ghost{display:none}}
 
-.copy>*{animation:rise 1s cubic-bezier(.2,.7,.2,1) both}
-.copy>*:nth-child(2){animation-delay:.12s}.copy>*:nth-child(3){animation-delay:.24s}
-@keyframes rise{from{opacity:0;transform:translateY(28px);filter:blur(6px)}}
+/* ---------- marquee ---------- */
+.marquee{overflow:hidden;padding:20px 0;border-block:1px solid var(--line);background:rgba(9,9,12,.55);position:relative;z-index:3}
+.marquee div{display:flex;gap:44px;width:max-content;animation:mq 40s linear infinite;font-family:var(--display);font-weight:600;font-size:clamp(15px,1.8vw,22px);color:var(--soft)}
+.marquee span::after{content:"✦";margin-left:44px;color:var(--amber)}
+@keyframes mq{to{transform:translateX(-50%)}}
 
-/* ---------- close-up loops: swipeable rail ---------- */
+/* ---------- layout ---------- */
+main{position:relative;z-index:3}
+section{padding:120px 6vw;max-width:1280px;margin:0 auto}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- why: three pains, three fixes ---------- */
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:52px}
+.why article{padding:30px;display:flex;flex-direction:column;gap:12px;min-height:300px}
+.why .n{font-family:var(--display);font-size:56px;font-weight:800;line-height:1;background:linear-gradient(180deg,#fff,rgba(255,255,255,.12));-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:auto}
+.why .pain{font-size:14px;color:#cfa59c;text-decoration:line-through;text-decoration-color:rgba(255,107,74,.7)}
+.why h3{font-size:24px;line-height:1.15}
+.why p{color:var(--soft);line-height:1.55;font-size:16px}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+.mini div{padding:22px 24px;border-radius:20px}
+.mini b{display:block;font-family:var(--display);font-size:17px;margin-bottom:6px}
+.mini span{color:var(--soft);font-size:15px;line-height:1.5}
+@media(max-width:900px){.why,.mini{grid-template-columns:1fr}.why article{min-height:0}}
+
+/* ---------- media frames ---------- */
+.frame{position:relative;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:#0c0c0e}
+.frame>img,.frame>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cap{position:absolute;left:14px;bottom:14px;right:14px;padding:12px 16px;border-radius:16px;font-size:16px;font-weight:700;width:max-content;max-width:calc(100% - 28px)}
+.cap small{display:block;color:var(--soft);font-weight:500;font-size:14px;margin-top:3px}
+
+/* ---------- ergonomics ---------- */
+.ergo{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:auto auto;gap:16px;margin-top:52px}
+.ergo .main{grid-row:span 2;aspect-ratio:1}
+.ergo .side{aspect-ratio:16/10}
+.specs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+.specs div{padding:24px;border-radius:20px}
+.specs .v{font-family:var(--display);font-size:clamp(30px,3.4vw,44px);font-weight:800;color:var(--ink);line-height:1}
+.specs .v small{font-size:.45em;color:var(--amber);margin-left:4px}
+.specs b{display:block;font-size:16px;margin:12px 0 4px}
+.specs span{color:var(--soft);font-size:15px;line-height:1.5}
+@media(max-width:900px){.ergo{grid-template-columns:1fr}.ergo .main{grid-row:auto}.specs{grid-template-columns:1fr}}
+
+/* ---------- close-up rail ---------- */
 .rail{display:grid;grid-auto-flow:column;grid-auto-columns:min(78vw,440px);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin:48px -6vw 0;padding:0 6vw 8px;scrollbar-width:none}
 .rail::-webkit-scrollbar{display:none}
-.clip{position:relative;scroll-snap-align:center;aspect-ratio:1;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:#0c0c0e}
-.clip video,.clip img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.clip figcaption{position:absolute;left:14px;right:14px;bottom:14px;padding:12px 14px;border-radius:16px;font-size:15px;font-weight:700}
-.clip figcaption small{display:block;color:#cfccd6;font-weight:500;font-size:13px;margin-top:3px}
+.rail .frame{aspect-ratio:1;scroll-snap-align:center}
 .railnav{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
-.railnav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);font-size:18px;cursor:pointer}
-.railnav button:hover{background:rgba(255,255,255,.12)}
-@media(max-width:720px){.rail{grid-auto-columns:86vw;margin:36px -5vw 0;padding:0 5vw 8px}.railnav{display:none}}
-
-/* ---------- configurator ---------- */
-.cfg{display:grid;grid-template-columns:1.6fr 1fr;gap:24px;margin-top:48px;align-items:center}
-.cfg .view{position:relative;aspect-ratio:4/3;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:#0c0c0e}
-.cfg .view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .45s}
-.cfg .panel{padding:28px;display:grid;gap:22px}
-.cfg .lbl{margin:0 0 10px}
-.cfg .name{font-family:var(--display);font-size:clamp(22px,2.4vw,30px);line-height:1.1}
-.cfg .name small{display:block;font:500 14px var(--body);color:var(--mute);margin-top:6px}
-.cap3{width:22px;height:14px;border-radius:4px;display:inline-flex;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
-.cap3 i{flex:1}
-@media(max-width:900px){.cfg{grid-template-columns:1fr;gap:14px}.cfg .view{position:sticky;top:78px;z-index:2;box-shadow:0 20px 40px -10px #000}.cfg .panel{padding:20px;gap:16px}.cfg .chips span{padding:8px 12px;font-size:13px}}
+.railnav button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);font-size:18px;cursor:pointer}
+.railnav button:hover{background:rgba(255,255,255,.14)}
+@media(max-width:720px){.rail{grid-auto-columns:86vw;margin:36px -6vw 0}.railnav{display:none}}
 
 /* ---------- explode player ---------- */
-.player{position:relative;margin-top:48px;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);aspect-ratio:16/10;background:#0c0c0e}
-.player video,.player img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.legend{display:none}
+.player{margin-top:48px;aspect-ratio:16/10}
 .player video{opacity:0;transition:opacity .25s}
 .player video.on{opacity:1}
 .play{position:absolute;left:24px;bottom:24px;z-index:3}
-.tag{position:absolute;font-size:13px;font-weight:700;white-space:nowrap;padding:7px 13px 7px 11px;border-radius:999px;display:flex;gap:9px;align-items:center;
+.tag{position:absolute;font-size:14px;font-weight:700;white-space:nowrap;padding:7px 14px 7px 11px;border-radius:999px;display:flex;gap:9px;align-items:center;
   opacity:0;transform:translate(-8px,-50%);transition:opacity .4s,transform .4s;z-index:2}
 .tag.on{opacity:1;transform:translate(0,-50%)}
-.tag::before{content:"";position:absolute;left:-30px;top:50%;width:26px;height:1px;background:linear-gradient(270deg,rgba(255,255,255,.7),transparent)}
-.tag small{font-weight:500;color:var(--mute)}
+.tag::before{content:"";position:absolute;left:-30px;top:50%;width:26px;height:1px;background:linear-gradient(270deg,rgba(255,255,255,.8),transparent)}
+.tag small{font-weight:500;color:var(--soft)}
 .tag b{font-family:var(--display);font-size:10px;color:var(--amber)}
-@media(max-width:720px){.player{aspect-ratio:4/5}.tag{padding:0;width:24px;height:24px;justify-content:center;transform:translate(-50%,-50%)!important;margin-left:-22px}.tag.on{opacity:1}.tag::before{display:none}.tag small,.tag span{display:none}.tag b{font-size:10px}
-  .legend{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;margin-top:16px;font-size:13px;color:#cfccd6;list-style:none;padding:0}.legend b{font-family:var(--display);font-size:10px;color:var(--amber);margin-right:6px}.play{left:10px;bottom:10px;padding:9px 14px;font-size:13px}}
+.legend{display:none}
+@media(max-width:720px){.player{aspect-ratio:4/5}
+  .tag{padding:0;width:26px;height:26px;justify-content:center;transform:translate(-50%,-50%)!important;margin-left:-22px}.tag::before,.tag small,.tag span{display:none}
+  .legend{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;margin-top:16px;font-size:15px;color:var(--soft);list-style:none;padding:0}.legend b{font-family:var(--display);font-size:11px;color:var(--amber);margin-right:6px}
+  .play{left:12px;bottom:12px;padding:11px 16px;font-size:14px}}
 
-/* ---------- content ---------- */
-main{position:relative;z-index:3}
-section{padding:120px 6vw;max-width:1280px;margin:0 auto}
-.kicker{font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--amber);margin-bottom:18px}
-h2.big{font-size:clamp(36px,5.4vw,80px);margin-bottom:22px}
-.marquee{overflow:hidden;padding:22px 0;border-block:1px solid var(--line);background:rgba(9,9,12,.5);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);position:relative;z-index:3}
-.marquee div{display:flex;gap:48px;width:max-content;animation:mq 38s linear infinite;font-family:var(--display);font-weight:600;font-size:clamp(16px,2vw,24px);color:#d9d5df}
-.marquee span::after{content:"✦";margin-left:48px;color:var(--amber)}
-@keyframes mq{to{transform:translateX(-50%)}}
+/* ---------- configurator ---------- */
+.cfg{display:grid;grid-template-columns:1.6fr 1fr;gap:24px;margin-top:48px;align-items:center}
+.cfg .view{aspect-ratio:4/3}
+.cfg .view img{transition:opacity .45s}
+.cfg .panel{padding:28px;display:grid;gap:22px}
+.cfg .name{font-family:var(--display);font-size:clamp(22px,2.4vw,30px);line-height:1.1}
+.cfg .name small{display:block;font:500 15px var(--body);color:var(--soft);margin-top:8px}
+.cap3{width:22px;height:14px;border-radius:4px;display:inline-flex;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
+.cap3 i{flex:1}
+@media(max-width:900px){.cfg{grid-template-columns:1fr;gap:14px}.cfg .view{position:sticky;top:78px;z-index:2;box-shadow:0 20px 40px -10px #000}.cfg .panel{padding:20px;gap:16px}}
 
-.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:56px}
-.card{padding:30px;min-height:230px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
-.card .n{position:absolute;top:24px;right:26px;font-family:var(--display);font-size:13px;color:var(--mute)}
-.card h3{font-size:22px;line-height:1.15;margin-bottom:10px}
-.card p{color:#bdb9c6;line-height:1.55;font-size:15px}
-.card .art{position:absolute;top:26px;left:28px;font-family:var(--display);font-weight:800;font-size:64px;line-height:1;
-  background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,.15));-webkit-background-clip:text;background-clip:text;color:transparent}
-.c1{grid-column:span 4;min-height:300px}.c2{grid-column:span 2}.c3{grid-column:span 2}.c4{grid-column:span 2}.c5{grid-column:span 2}.c6{grid-column:span 6;min-height:180px}
-@media(max-width:900px){.bento>*{grid-column:span 6!important}}
-.stagger{position:absolute;top:30px;right:30px;display:flex;gap:7px;align-items:flex-start}
-.stagger i{width:26px;height:26px;border-radius:7px;background:rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.3);display:block}
-.stagger div{display:flex;flex-direction:column;gap:7px}
+/* ---------- learning curve ---------- */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px;counter-reset:s}
+.steps div{padding:28px;border-radius:22px}
+.steps .when{font-family:var(--display);font-size:28px;font-weight:800;margin-bottom:10px}
+.steps .when em{font-style:normal;color:var(--amber)}
+.steps p{color:var(--soft);line-height:1.55;font-size:16px}
+.bar{height:6px;border-radius:6px;background:rgba(255,255,255,.08);margin:16px 0 14px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--amber),var(--coral))}
+@media(max-width:900px){.steps{grid-template-columns:1fr}}
 
-.packs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:56px}
-@media(max-width:900px){.packs{grid-template-columns:1fr}}
+/* ---------- full-bleed ---------- */
+.full{position:relative;z-index:3;margin:20px 0}
+.full img{width:100%;max-height:92vh;object-fit:cover;object-position:50% 40%}
+.full .cap{left:6vw;bottom:8vh;max-width:520px;padding:26px 28px;width:auto}
+.full .cap h3{font-size:clamp(24px,3vw,40px);margin-bottom:8px}
+.full .cap p{color:var(--soft);line-height:1.5;font-weight:500}
+@media(max-width:720px){.full img{max-height:none;aspect-ratio:4/3}.full .cap{position:relative;left:auto;bottom:auto;margin:-40px 16px 0;max-width:none}}
+
+/* ---------- packs ---------- */
+.packs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:52px}
 .pack{padding:32px;display:flex;flex-direction:column;gap:16px}
 .pack h3{font-size:26px}
 .pack .who{color:var(--amber);font-weight:700;font-size:14px}
-.pack ul{list-style:none;padding:0;display:grid;gap:9px;color:#cfccd6;font-size:15px}
-.pack li::before{content:"→ ";color:var(--mute)}
-.pack .price{margin-top:auto;font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding-top:16px}
-.pack.hot{border-color:rgba(255,181,71,.45)}
-.pack.hot .badge{position:absolute;top:22px;right:22px;font-size:11px;font-weight:800;letter-spacing:.14em;color:#140c00;background:var(--amber);padding:6px 10px;border-radius:999px}
+.pack ul{list-style:none;padding:0;display:grid;gap:9px;color:var(--soft);font-size:15.5px}
+.pack li::before{content:"✓ ";color:var(--mint)}
+.pack .price{margin-top:auto;font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:16px}
+.pack.hot{border-color:rgba(255,181,71,.5)}
+.pack .badge{position:absolute;top:22px;right:22px;font-size:11px;font-weight:800;letter-spacing:.14em;color:#140c00;background:var(--amber);padding:6px 10px;border-radius:999px}
+@media(max-width:900px){.packs{grid-template-columns:1fr}}
 
 /* ---------- form ---------- */
 #sira .wrap{display:grid;grid-template-columns:1fr 1.25fr;gap:56px;align-items:start}
 @media(max-width:980px){#sira .wrap{grid-template-columns:1fr}}
 .sticky{position:sticky;top:110px}
 .perks{margin-top:30px;display:grid;gap:12px}
-.perks div{padding:16px 18px;border-radius:18px;display:flex;gap:14px;align-items:center;font-size:15px;color:#d6d2dd}
+.perks div{padding:16px 18px;border-radius:18px;display:flex;gap:14px;align-items:center;font-size:16px;color:var(--soft)}
 .perks b{font-family:var(--display);color:var(--amber);font-size:13px;min-width:26px}
 form{padding:clamp(22px,3vw,40px);display:grid;gap:26px}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-@media(max-width:560px){.row{grid-template-columns:1fr}}
+@media(max-width:560px){.row{grid-template-columns:1fr}form{gap:20px}}
 fieldset{border:0;padding:0;display:grid;gap:10px;min-width:0}
-legend,.lbl{font-size:13px;font-weight:700;color:#e8e5ee;margin-bottom:10px;padding:0}
+legend,.lbl{font-size:14px;font-weight:700;color:var(--ink);margin-bottom:10px;padding:0}
 legend small,.lbl small{color:var(--mute);font-weight:500}
-input[type=text],input[type=email],textarea,select{
-  width:100%;font:500 16px var(--body);color:var(--ink);background:rgba(0,0,0,.28);
-  border:1px solid var(--line);border-radius:14px;padding:14px 16px;outline:none;transition:.2s}
+input[type=text],input[type=email],textarea{width:100%;font:500 16px var(--body);color:var(--ink);background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:14px;padding:14px 16px;outline:none;transition:.2s}
 textarea{min-height:90px;resize:vertical}
 input:focus-visible,textarea:focus-visible{border-color:var(--amber);box-shadow:0 0 0 4px rgba(255,181,71,.15)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips label{position:relative;cursor:pointer}
 .chips input{position:absolute;opacity:0;inset:0;cursor:pointer}
-.chips span{display:inline-flex;align-items:center;gap:8px;padding:10px 15px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);font-size:14px;font-weight:500;transition:.18s;user-select:none}
-.chips label:hover span{background:rgba(255,255,255,.09)}
+.chips span{display:inline-flex;align-items:center;gap:8px;padding:10px 15px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05);font-size:15px;font-weight:500;color:var(--soft);transition:.18s;user-select:none}
+.chips label:hover span{background:rgba(255,255,255,.1)}
 .chips input:checked+span{background:linear-gradient(180deg,rgba(255,209,135,.28),rgba(255,181,71,.14));border-color:var(--amber);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
 .chips input:focus-visible+span{outline:2px solid var(--amber);outline-offset:2px}
-.sw{width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
 .range{display:flex;align-items:center;gap:16px}
 .range output{font-family:var(--display);font-size:22px;min-width:120px;text-align:right;color:var(--amber)}
 input[type=range]{flex:1;accent-color:var(--amber);height:28px}
-.consent{display:flex;gap:12px;align-items:flex-start;font-size:13px;color:var(--mute);line-height:1.5}
+.consent{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:var(--mute);line-height:1.5}
 .consent input{margin-top:3px;accent-color:var(--amber);width:18px;height:18px;flex:none}
 .hp{position:absolute;left:-9999px}
-.submit{justify-content:center;font-size:16px;padding:18px}
+.submit{font-size:16px;padding:18px}
 .err{color:#ff8f7a;font-size:14px;min-height:1em}
 .done{display:none;text-align:center;padding:50px 30px}
 .done.on{display:block}
 .done .big{font-family:var(--display);font-size:clamp(40px,6vw,72px);margin:10px 0 14px}
-.done p{color:#cfccd6;line-height:1.6;max-width:440px;margin:0 auto 26px}
+.done p{color:var(--soft);line-height:1.6;max-width:440px;margin:0 auto 26px}
 
 /* ---------- faq / footer ---------- */
 .faq{display:grid;gap:12px;margin-top:40px;max-width:860px}
@@ -222,43 +253,14 @@ details{padding:22px 26px;border-radius:20px}
 summary{cursor:pointer;font-weight:700;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:20px}
 summary::after{content:"+";font-family:var(--display);color:var(--amber);transition:.2s}
 details[open] summary::after{transform:rotate(45deg)}
-details p{color:#bdb9c6;line-height:1.6;margin-top:12px}
+details p{color:var(--soft);line-height:1.6;margin-top:12px}
 footer{position:relative;z-index:3;padding:60px 6vw;border-top:1px solid var(--line);color:var(--mute);font-size:13px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;background:rgba(9,9,12,.6)}
 
-.reveal{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
-.reveal.in{opacity:1;transform:none}
+@media(max-width:720px){section{padding:84px 6vw}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
-
-.gallery{display:grid;grid-template-columns:1.4fr 1fr;grid-template-rows:auto auto;gap:16px;margin-top:56px}
-.shot{position:relative;overflow:hidden;border-radius:var(--r);border:1px solid var(--line);background:radial-gradient(120% 90% at 50% 30%,#1b1a22,#0b0b0f 70%)}
-.shot img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
-.shot:hover img{transform:scale(1.04)}
-.shot.big{grid-row:span 2}
-.shot figcaption{position:absolute;left:16px;bottom:16px;padding:10px 14px;border-radius:14px;font-size:14px;font-weight:600}
-.shot figcaption small{display:block;color:var(--mute);font-weight:500;font-size:12px}
-@media(max-width:900px){.gallery{grid-template-columns:1fr}.shot.big{grid-row:auto}}
-.full{position:relative;z-index:3;max-width:none;padding:0;margin:40px 0}
-.full img{display:block;width:100%;max-height:92vh;object-fit:cover;object-position:50% 40%}
-.full .cap{position:absolute;left:6vw;bottom:8vh;max-width:520px;padding:26px 28px}
-.full .cap h3{font-size:clamp(24px,3vw,40px);margin-bottom:8px}
-.full .cap p{color:#cfccd6;line-height:1.5}
-@media(max-width:720px){.full img{max-height:none;aspect-ratio:4/3}.full .cap{position:relative;left:auto;bottom:auto;margin:-40px 16px 0;max-width:none}}
-.ergo{display:grid;grid-template-columns:1.5fr 1fr;gap:16px;margin-top:48px}
-.ergo .shot{min-height:100%}
-.ergo ul{list-style:none;padding:0;display:grid;gap:12px}
-.ergo li{padding:20px 22px;border-radius:20px}
-.ergo li b{display:block;font-family:var(--display);font-size:16px;margin-bottom:6px}
-.ergo li span{color:#bdb9c6;font-size:14.5px;line-height:1.5}
-@media(max-width:900px){.ergo{grid-template-columns:1fr}}
-/* mobile hero */
-@media(max-width:720px){
-  .stagger{transform:scale(.8);transform-origin:top right}
-  form{gap:20px}
-}
 </style>
 </head>
 <body>
-<!-- liquid-glass displacement used by .liquid in Chromium -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <filter id="liquid" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
     <feTurbulence type="fractalNoise" baseFrequency="0.012 0.018" numOctaves="2" seed="7" result="n"/>
@@ -266,185 +268,179 @@ footer{position:relative;z-index:3;padding:60px 6vw;border-top:1px solid var(--l
     <feDisplacementMap in="SourceGraphic" in2="nb" scale="38" xChannelSelector="R" yChannelSelector="G"/>
   </filter>
 </svg>
-
 <div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div>
 <div class="grain" aria-hidden="true"></div>
 
 <nav class="glass liquid" aria-label="Ana menü">
   <a class="logo" href="#top">İK<b>İ</b>Z</a>
-  <a class="l" href="#ozellikler">Özellikler</a>
-  <a class="l" href="#katmanlar">Katmanlar</a>
+  <a class="l" href="#neden">Neden</a>
   <a class="l" href="#ergonomi">Ergonomi</a>
   <a class="l" href="#tasarla">Tasarla</a>
-    <a class="btn" href="#sira">Sıraya gir</a>
+  <a class="l" href="#sss">SSS</a>
+  <a class="btn" href="#sira">Sıraya gir</a>
 </nav>
 
-<div id="top"></div>
-<section id="hero" aria-label="Tanıtım">
+<section id="hero" aria-label="Tanıtım" style="padding:0;max-width:none">
+  <div id="top"></div>
   <div class="pics" id="pics">
-    <img class="on" data-k="grafit" src="img/hero_grafit.webp" alt="Grafit kasalı İKİZ split klavye, stüdyo çekimi" fetchpriority="high">
-    <img data-k="bambu" data-src="img/hero_bambu.webp" alt="Bambu kasalı İKİZ">
+    <img class="on" data-k="bambu" src="img/hero_bambu.webp" alt="Bambu kasalı İKİZ split klavye" fetchpriority="high">
     <img data-k="beyaz" data-src="img/hero_beyaz.webp" alt="Parlak beyaz kasalı İKİZ">
-    <img data-k="metal" data-src="img/hero_metal.webp" alt="Fırçalanmış metal kasalı İKİZ">
-    <img data-k="duman" data-src="img/hero_duman.webp" alt="Şeffaf duman kasalı İKİZ">
+    <img data-k="metal" data-src="img/hero_metal.webp" alt="Alüminyum kasalı İKİZ">
   </div>
   <div class="copy">
     <span class="eyebrow glass">İlk üretim için ön talep açık</span>
     <h1>İki yarı.<br><em>Tek ritim.</em></h1>
-    <p class="lead">70 tuşlu, kolonlu dizilimli ergonomik split klavye. Türkçe Q ve F için baştan ayarlandı.</p>
+    <p class="lead">Omuzların açık, bileklerin düz, serçe parmağın rahat. Türkçe için yapılmış ergonomik split klavye.</p>
+    <div class="ctas"><a class="btn" href="#sira">Sıraya gir, ücretsiz</a><a class="btn ghost" href="#ergonomi">Nasıl hissettirir?</a></div>
   </div>
-  <div class="lensbox" id="lensbox" hidden>
-    <div class="goop-orb" id="orb" role="group" tabindex="0" aria-label="Cam mercek: sürükleyerek esnet"><canvas></canvas></div>
-    <div class="lenshint">camı çek, esnesin</div>
-  </div>
-  <div class="finish glass liquid" role="group" aria-label="Kasa seçeneği">
-    <button data-k="grafit" aria-pressed="true"><i class="sw" style="background:#2a2a31"></i>Grafit</button>
-    <button data-k="bambu" aria-pressed="false"><i class="sw" style="background:linear-gradient(135deg,#d8b27c,#a87a45)"></i>Bambu</button>
+  <div class="finish glass liquid" role="group" aria-label="Kasa">
+    <button data-k="bambu" aria-pressed="true"><i class="sw" style="background:linear-gradient(135deg,#e2bd85,#b4884f)"></i>Bambu</button>
     <button data-k="beyaz" aria-pressed="false"><i class="sw" style="background:#f2f0ec"></i>Beyaz</button>
     <button data-k="metal" aria-pressed="false"><i class="sw" style="background:linear-gradient(135deg,#e5e7ea,#8d9096)"></i>Metal</button>
-    <button data-k="duman" aria-pressed="false"><i class="sw" style="background:linear-gradient(135deg,#7a7f88,#2b2e35)"></i>Duman</button>
   </div>
 </section>
 
 <div class="marquee" aria-hidden="true"><div>
-  <span>70 tuş</span><span>Kolonlu dizilim</span><span>Başparmak kümesi</span><span>QMK + VIA</span><span>Tenting ayakları</span><span>Türkçe Q &amp; F</span><span>Türkiye'de montaj</span><span>2 yıl garanti</span>
-  <span>70 tuş</span><span>Kolonlu dizilim</span><span>Başparmak kümesi</span><span>QMK + VIA</span><span>Tenting ayakları</span><span>Türkçe Q &amp; F</span><span>Türkiye'de montaj</span><span>2 yıl garanti</span>
+  <span>Tam ayrık</span><span>Katlanır tenting ayakları</span><span>Başparmak kümesi</span><span>Hot-swap</span><span>Türkçe Q &amp; F</span><span>QMK + VIA</span><span>2 yıl garanti</span>
+  <span>Tam ayrık</span><span>Katlanır tenting ayakları</span><span>Başparmak kümesi</span><span>Hot-swap</span><span>Türkçe Q &amp; F</span><span>QMK + VIA</span><span>2 yıl garanti</span>
 </div></div>
 
 <main>
-  <section id="ozellikler">
+  <section id="neden">
     <div class="reveal">
-      <div class="kicker">Neden İKİZ</div>
-      <h2 class="big">Klavye sana uysun,<br><em>tersi değil.</em></h2>
-      <p class="lead" style="margin:0">Standart klavye, 1870'lerin daktilo mekaniğinden kalma kaydırmalı sıralarla geliyor. Parmakların ise düz sütunlarda hareket ediyor.</p>
+      <div class="kicker">Gün boyu yazanlar için</div>
+      <h2 class="big">Klavye sana uysun,<br><em>sen ona değil.</em></h2>
+      <p class="lead">Standart klavye seni ortaya sıkıştırır. Omuzlar içe kapanır, bilekler dışa kırılır, en ağır işi serçe parmak yapar. İKİZ üçünü birden çözer.</p>
     </div>
-    <div class="bento">
-      <article class="card glass c1 reveal">
-        <div class="stagger" aria-hidden="true">
-          <div style="margin-top:22px"><i></i><i></i><i></i></div><div style="margin-top:8px"><i></i><i></i><i></i></div>
-          <div><i></i><i></i><i></i></div><div style="margin-top:6px"><i></i><i></i><i></i></div><div style="margin-top:14px"><i></i><i></i><i></i></div>
-        </div>
-        <span class="n">01</span>
-        <h3>Kolonlu dizilim</h3>
-        <p>Tuşlar yatay kaydırmasız, dikey sütunlarda. Her sütun o parmağın boyuna göre kaydırılmış. Parmak yana kaymaz, sadece uzanır.</p>
-      </article>
-      <article class="card glass c2 reveal"><span class="n">02</span><span class="art">✋</span>
-        <h3>Başparmak kümesi</h3><p>Boşluk, Enter ve Silme en güçlü parmağına taşındı. Serçe parmağın nihayet dinlenir.</p></article>
-      <article class="card glass c3 reveal"><span class="n">03</span><span class="art">Ğ</span>
-        <h3>Türkçe hazır</h3><p>Q ve F düzenleri kutudan hazır çıkar. ğ, ş, ı, ö yerli yerinde.</p></article>
-      <article class="card glass c4 reveal"><span class="n">04</span><span class="art">⌘</span>
-        <h3>QMK + VIA</h3><p>Her tuşu tarayıcıdan yeniden ata. Derleme yok, sürücü yok, abonelik yok.</p></article>
-      <article class="card glass c5 reveal"><span class="n">05</span><span class="art">↔</span>
-        <h3>Tam ayrık</h3><p>Yarılar arası tek kablo. İstersen tek yarıyı makro pedi gibi kullan.</p></article>
-      <article class="card glass c6 reveal"><span class="n">06</span>
-        <h3>Türkiye'de monte, Türkiye'de destek</h3><p>Her klavye burada monte edilip tek tek test edilecek. Garanti, servis ve yedek parça yurt dışına kargo beklemeden.</p></article>
+    <div class="why">
+      <article class="glass reveal"><span class="n">01</span><span class="pain">Kapanan omuzlar</span><h3>Omuzlar açık</h3><p>İki yarıyı omuz genişliğinde koy. Kamburlaşma ve boyun gerginliği masada kalır.</p></article>
+      <article class="glass reveal"><span class="n">02</span><span class="pain">Kırılan bilekler</span><h3>Bilekler düz</h3><p>Kolonlu dizilim ve katlanır ayaklar bileğini doğal açısına getirir. Parmak yana kaymaz, sadece uzanır.</p></article>
+      <article class="glass reveal"><span class="n">03</span><span class="pain">Yorgun serçe parmak</span><h3>Başparmaklar çalışır</h3><p>Boşluk, Enter ve Silme en güçlü parmağına taşındı. Serçe parmağın nihayet dinlenir.</p></article>
     </div>
-  </section>
-
-  <section id="katmanlar">
-    <div class="reveal">
-      <div class="kicker">Katmanlar</div>
-      <h2 class="big">Altı katman.<br><em>Tek bütün.</em></h2>
-      <p class="lead" style="margin:0">Kasa, devre kartı, plaka, switch ve tuş takımı. Her katman ayrı tasarlandı, birlikte ayarlandı.</p>
+    <div class="mini">
+      <div class="glass reveal"><b>Türkçe hazır</b><span>Q ve F kutudan çıkar. ğ, ş, ı, ö yerli yerinde.</span></div>
+      <div class="glass reveal"><b>Senin düzenin</b><span>Her tuşu tarayıcıdan yeniden ata. Sürücü yok, abonelik yok.</span></div>
+      <div class="glass reveal"><b>Burada destek</b><span>2 yıl garanti. Servis ve yedek parça Türkiye'de.</span></div>
     </div>
-    <div class="player reveal" id="player">
-      <img src="img/ex_first.webp" alt="" id="poster">
-      <video id="vOpen" muted playsinline preload="none" src="img/explode.mp4" aria-label="Klavyenin katmanlarına ayrılması"></video>
-      <video id="vClose" muted playsinline preload="none" src="img/assemble.mp4" aria-label="Katmanların birleşmesi"></video>
-      <button class="btn play" id="play" type="button">Parçala ↗</button>
-    </div>
-    <ol class="legend" id="legend"></ol>
   </section>
 
   <section id="ergonomi">
     <div class="reveal">
       <div class="kicker">Ergonomi</div>
-      <h2 class="big">Bileğin düz,<br><em>omzun açık.</em></h2>
+      <h2 class="big">Bir çevir.<br><em>Bilekler düz.</em></h2>
+      <p class="lead">Kenardaki ayakları çevir, klavye yaklaşık 10° eğilir ve avuçların el sıkışır gibi yana döner. Alet yok, ek kit yok.</p>
     </div>
     <div class="ergo">
-      <figure class="shot reveal"><img src="img/tent.webp" alt="Tenting ayaklarıyla eğilmiş iki yarı ve ceviz bilek destekleri" loading="lazy"><figcaption class="glass">Tenting + bilek desteği<small>İç kenar yükselir, avuç yana döner</small></figcaption></figure>
-      <ul>
-        <li class="glass reveal"><b>Tenting ayakları</b><span>Vidalı çelik ayaklarla iç kenarı kaldır. Bilek, el sıkışır gibi doğal açısına döner.</span></li>
-        <li class="glass reveal"><b>Ceviz bilek desteği</b><span>Masif cevizden, yağlı bitiş. Yazarken bilek havada kalmaz.</span></li>
-        <li class="glass reveal"><b>İstediğin genişlik</b><span>İki yarıyı omuz hizasına aç, istediğin açıyla çevir. Arası tamamen boş.</span></li>
-        <li class="glass reveal"><b>Örgülü TRRS + USB-C</b><span>Yarılar arası sarmal örgülü kablo, bilgisayara USB-C. Tek kablo masada.</span></li>
-      </ul>
+      <figure class="frame main reveal"><img src="img/loop_tent.webp" alt=""><video data-src="img/loop_tent.mp4" muted loop playsinline preload="none" aria-label="Ayaklar açılıyor, iki yarı eğiliyor"></video>
+        <figcaption class="cap glass dark">Katlanır ayaklar<small>Her yarıda dört ayak, kasayla aynı malzeme</small></figcaption></figure>
+      <figure class="frame side reveal"><img src="img/hinge.webp" alt="Açılmış tenting ayaklarının yakın çekimi" loading="lazy"><figcaption class="cap glass dark">Menteşe<small>Sıkı oturur, kendiliğinden kapanmaz</small></figcaption></figure>
+      <figure class="frame side reveal"><img src="img/tent.webp" alt="Eğimli iki yarı ve kumaş bilek yastıkları" loading="lazy"><figcaption class="cap glass dark">Bilek yastığı<small>Yumuşak kumaş, kaymaz taban</small></figcaption></figure>
+    </div>
+    <div class="specs">
+      <div class="glass reveal"><div class="v">~10<small>°</small></div><b>Tenting</b><span>İç ayakları aç, eğim gelir. Kapat, düz kullan.</span></div>
+      <div class="glass reveal"><div class="v">0–∞<small>cm</small></div><b>Aralık</b><span>Yarılar arası tek kablo. İstediğin genişlik, istediğin açı.</span></div>
+      <div class="glass reveal"><div class="v">5<small>tuş</small></div><b>Her başparmağa</b><span>En sık kullandığın tuşlar en güçlü parmakta.</span></div>
     </div>
   </section>
 
   <section id="yakindan">
     <div class="reveal">
       <div class="kicker">Yakından</div>
-      <h2 class="big">Her detay <em>elinin altında.</em></h2>
+      <h2 class="big">Elinin altında<br><em>her detay.</em></h2>
     </div>
     <div class="rail" id="rail">
-      <figure class="clip"><img src="img/loop_switch.webp" alt=""><video data-src="img/loop_switch.mp4" muted loop playsinline preload="none" aria-label="Tuş, switch'in üstünden kalkıyor"></video><figcaption class="glass">Hot-swap switch<small>Lehimsiz değiştir, MX uyumlu</small></figcaption></figure>
-      <figure class="clip"><img src="img/loop_macro.webp" alt=""><video data-src="img/loop_macro.mp4" muted loop playsinline preload="none" aria-label="Ana sıra tuşlarının yakın çekimi"></video><figcaption class="glass">Küresel çukur tuşlar<small>Türkçe baskı, F ve J'de kabartma</small></figcaption></figure>
-      <figure class="clip"><img src="img/loop_thumb.webp" alt=""><video data-src="img/loop_thumb.mp4" muted loop playsinline preload="none" aria-label="Başparmak kümesi etrafında dönen kamera"></video><figcaption class="glass">Başparmak kümesi<small>Boşluk ve Enter en güçlü parmakta</small></figcaption></figure>
-      <figure class="clip"><img src="img/loop_trrs.webp" alt=""><video data-src="img/loop_trrs.mp4" muted loop playsinline preload="none" aria-label="TRRS girişi ve kablo"></video><figcaption class="glass">TRRS bağlantı<small>Yarılar arası örgülü kablo</small></figcaption></figure>
-      <figure class="clip"><img src="img/macro.webp" alt="F ve G tuşlarının makro çekimi" loading="lazy"><figcaption class="glass">Doku<small>Mat PBT yüzey</small></figcaption></figure>
-      <figure class="clip"><img src="img/top.webp" alt="İki yarının üstten görünümü" loading="lazy"><figcaption class="glass">Kolonlu dizilim<small>35 tuş / yarı</small></figcaption></figure>
+      <figure class="frame"><img src="img/loop_switch.webp" alt=""><video data-src="img/loop_switch.mp4" muted loop playsinline preload="none" aria-label="Switch soketinden çıkarılıyor"></video><figcaption class="cap glass dark">Hot-swap<small>Switch'i çek, yenisini tak. Lehim yok.</small></figcaption></figure>
+      <figure class="frame"><img src="img/loop_macro.webp" alt=""><video data-src="img/loop_macro.mp4" muted loop playsinline preload="none" aria-label="Ana sıra tuşlarının yakın çekimi"></video><figcaption class="cap glass dark">Türkçe baskı<small>F ve J'de kabartma, gözün klavyede kalmaz</small></figcaption></figure>
+      <figure class="frame"><img src="img/loop_thumb.webp" alt=""><video data-src="img/loop_thumb.mp4" muted loop playsinline preload="none" aria-label="Başparmak tuşları"></video><figcaption class="cap glass dark">Başparmak kümesi<small>Boşluk, Enter, Silme başparmağında</small></figcaption></figure>
+      <figure class="frame"><img src="img/loop_trrs.webp" alt=""><video data-src="img/loop_trrs.mp4" muted loop playsinline preload="none" aria-label="İki yarıyı bağlayan kablo"></video><figcaption class="cap glass dark">Tek kablo<small>Yarılar arası örgülü TRRS</small></figcaption></figure>
+      <figure class="frame"><img src="img/macro.webp" alt="F ve G tuşlarının makro çekimi" loading="lazy"><figcaption class="cap glass dark">Küresel çukur<small>Parmak ucu tuşun ortasını bulur</small></figcaption></figure>
+      <figure class="frame"><img src="img/top.webp" alt="İki yarının üstten görünümü" loading="lazy"><figcaption class="cap glass dark">Kolonlu dizilim<small>Her parmağa kendi sütunu</small></figcaption></figure>
     </div>
     <div class="railnav"><button type="button" data-d="-1" aria-label="Önceki">←</button><button type="button" data-d="1" aria-label="Sonraki">→</button></div>
+  </section>
+
+  <section id="katmanlar">
+    <div class="reveal">
+      <div class="kicker">İçinde ne var</div>
+      <h2 class="big">Altı katman.<br><em>Tek bütün.</em></h2>
+    </div>
+    <div class="frame player reveal" id="player">
+      <img src="img/ex_first.webp" alt="" id="poster">
+      <video id="vOpen" muted playsinline preload="none" aria-label="Klavyenin katmanlarına ayrılması"></video>
+      <video id="vClose" muted playsinline preload="none" aria-label="Katmanların birleşmesi"></video>
+      <button class="btn play" id="play" type="button">Parçala ↗</button>
+    </div>
+    <ol class="legend" id="legend"></ol>
   </section>
 
   <section id="tasarla">
     <div class="reveal">
       <div class="kicker">Kendininkini yap</div>
-      <h2 class="big">Beş kasa.<br><em>Üç tuş takımı.</em></h2>
-      <p class="lead" style="margin:0">Hangi kombinasyonun üretileceğine taleplere bakarak karar vereceğiz. Seçimin forma da işlenir.</p>
+      <h2 class="big">Üç kasa.<br><em>Üç tuş takımı.</em></h2>
+      <p class="lead">Hangisi üretilsin? En çok seçilen kombinasyonlar ilk partiye girer. Seçimin forma da işlenir.</p>
     </div>
     <div class="cfg">
-      <div class="view reveal"><img id="cfgA" src="img/cfg_grafit_fildisi.webp" alt="Seçilen kombinasyonla İKİZ"><img id="cfgB" alt="" style="opacity:0"></div>
+      <div class="frame view reveal"><img id="cfgA" src="img/cfg_bambu_fildisi.webp" alt="Seçilen kombinasyonla İKİZ"><img id="cfgB" alt="" style="opacity:0"></div>
       <div class="panel glass reveal">
-        <div class="name" id="cfgName">Grafit · Fildişi<small>Siyah anodize kasa, krem tuşlar, kehribar vurgu</small></div>
-        <fieldset><legend class="lbl">Kasa</legend><div class="chips" id="cfgCase">
-          <label><input type="radio" name="c_case" value="grafit" checked><span><i class="sw" style="background:#2a2a31"></i>Grafit</span></label>
-          <label><input type="radio" name="c_case" value="bambu"><span><i class="sw" style="background:linear-gradient(135deg,#d8b27c,#a87a45)"></i>Bambu</span></label>
+        <div class="name" id="cfgName">Bambu · Fildişi<small>Lamine bambu kasa, krem tuşlar, kehribar vurgu</small></div>
+        <fieldset><legend class="lbl">Kasa</legend><div class="chips">
+          <label><input type="radio" name="c_case" value="bambu" checked><span><i class="sw" style="background:linear-gradient(135deg,#e2bd85,#b4884f)"></i>Bambu</span></label>
           <label><input type="radio" name="c_case" value="beyaz"><span><i class="sw" style="background:#f2f0ec"></i>Beyaz</span></label>
           <label><input type="radio" name="c_case" value="metal"><span><i class="sw" style="background:linear-gradient(135deg,#e5e7ea,#8d9096)"></i>Metal</span></label>
-          <label><input type="radio" name="c_case" value="duman"><span><i class="sw" style="background:linear-gradient(135deg,#7a7f88,#2b2e35)"></i>Duman</span></label>
         </div></fieldset>
-        <fieldset><legend class="lbl">Tuş takımı</legend><div class="chips" id="cfgCaps">
+        <fieldset><legend class="lbl">Tuş takımı</legend><div class="chips">
           <label><input type="radio" name="c_caps" value="fildisi" checked><span><i class="cap3"><i style="background:#ece6da"></i><i style="background:#3b3a40"></i><i style="background:#ff9a2e"></i></i>Fildişi</span></label>
           <label><input type="radio" name="c_caps" value="gece"><span><i class="cap3"><i style="background:#2e2f34"></i><i style="background:#1c1d21"></i><i style="background:#ff6b4a"></i></i>Gece</span></label>
           <label><input type="radio" name="c_caps" value="adacayi"><span><i class="cap3"><i style="background:#d0d8c0"></i><i style="background:#66745a"></i><i style="background:#e9c47c"></i></i>Adaçayı</span></label>
         </div></fieldset>
-        <a class="btn" href="#sira" id="cfgGo">Bu kombinasyonla sıraya gir →</a>
+        <a class="btn" href="#sira" id="cfgGo">Bununla sıraya gir →</a>
       </div>
+    </div>
+  </section>
+
+  <section id="alisma">
+    <div class="reveal">
+      <div class="kicker">Alışma</div>
+      <h2 class="big">İlk hafta yavaş.<br><em>Sonra geri dönmezsin.</em></h2>
+      <p class="lead">Split klavyeye geçen herkes aynı yoldan geçer. Kutudan Türkçe bir alışma planı çıkar, yalnız değilsin.</p>
+    </div>
+    <div class="steps">
+      <div class="glass reveal"><div class="when"><em>1.</em> gün</div><div class="bar"><i style="width:35%"></i></div><p>Yavaşlarsın, normal. Parmakların yeni sütunları öğreniyor.</p></div>
+      <div class="glass reveal"><div class="when"><em>1.</em> hafta</div><div class="bar"><i style="width:70%"></i></div><p>Ana sıra oturur, başparmak tuşları refleks olur.</p></div>
+      <div class="glass reveal"><div class="when"><em>3.</em> hafta</div><div class="bar"><i style="width:100%"></i></div><p>Çoğu kişi eski hızına döner. Omuzların ise eskiye dönmek istemez.</p></div>
     </div>
   </section>
 
   <figure class="full reveal">
     <img src="img/life.webp" alt="Masada duran İKİZ split klavye" loading="lazy">
-    <figcaption class="cap glass"><h3>Masanda böyle durur.</h3><p>Omuz genişliğinde iki yarı. Arada kahven, defterin, ya da hiçbir şey.</p></figcaption>
+    <figcaption class="cap glass dark"><h3>Masanda böyle durur.</h3><p>Omuz genişliğinde iki yarı. Arada kahven, defterin, ya da hiçbir şey.</p></figcaption>
   </figure>
 
   <section id="paketler">
     <div class="reveal">
       <div class="kicker">Paketler</div>
       <h2 class="big">Nasıl istersen.</h2>
-      <p class="lead" style="margin:0">Fiyatı henüz koymadık; formdaki cevapların belirleyecek. En çok talep gören paket ilk üretimde yer alacak.</p>
+      <p class="lead">Fiyatı senin cevapların belirleyecek. En çok istenen paket ilk üretimde.</p>
     </div>
     <div class="packs">
       <article class="pack glass reveal">
-        <div class="who">Lehim sevenlere</div><h3>Kit</h3>
-        <ul><li>Kart, kontrolcü, kasa ve tüm parçalar</li><li>Adım adım Türkçe montaj rehberi</li><li>Lehimi sen yaparsın</li></ul>
-        <a class="btn ghost" href="#sira" data-pack="kit">Bunu istiyorum</a>
-        <div class="price">Fiyat: talebe göre belirlenecek</div>
+        <div class="who">Kendi switch'in, kendi tuşun</div><h3>İskelet</h3>
+        <ul><li>Monteli kart ve kasa</li><li>Tenting ayakları</li><li>Switch ve tuş takımı sende</li></ul>
+        <a class="btn ghost" href="#sira" data-pack="iskelet">Bunu istiyorum</a>
+        <div class="price">Fiyat: talebe göre</div>
       </article>
       <article class="pack glass hot reveal">
         <span class="badge">EN KOLAY</span>
         <div class="who">Kutudan çıkar, yaz</div><h3>Hazır</h3>
-        <ul><li>Monteli ve tek tek test edilmiş</li><li>Switch ve tuş takımı takılı</li><li>Türkçe Q / F yüklü</li></ul>
+        <ul><li>Monteli, tek tek test edilmiş</li><li>Switch ve Türkçe tuş takımı takılı</li><li>Tenting ayakları + bilek yastığı</li></ul>
         <a class="btn" href="#sira" data-pack="hazir">Bunu istiyorum</a>
-        <div class="price">Fiyat: talebe göre belirlenecek</div>
+        <div class="price">Fiyat: talebe göre</div>
       </article>
       <article class="pack glass reveal">
-        <div class="who">Kendi switch'in, kendi tuşun</div><h3>İskelet</h3>
-        <ul><li>Monteli kart ve kasa</li><li>Switch ve tuş takımı sende</li><li>Yazılım yüklü</li></ul>
-        <a class="btn ghost" href="#sira" data-pack="iskelet">Bunu istiyorum</a>
-        <div class="price">Fiyat: talebe göre belirlenecek</div>
+        <div class="who">Lehim sevenlere</div><h3>Kit</h3>
+        <ul><li>Tüm parçalar, kasa dahil</li><li>Adım adım Türkçe montaj rehberi</li><li>Lehimi sen yaparsın</li></ul>
+        <a class="btn ghost" href="#sira" data-pack="kit">Bunu istiyorum</a>
+        <div class="price">Fiyat: talebe göre</div>
       </article>
     </div>
   </section>
@@ -454,10 +450,10 @@ footer{position:relative;z-index:3;padding:60px 6vw;border-top:1px solid var(--l
       <div class="sticky reveal">
         <div class="kicker">Ön talep</div>
         <h2 class="big">Sıraya<br><em>gir.</em></h2>
-        <p class="lead" style="margin:0">İlk üretim sınırlı olacak. Sıra, kayıt sırasına göre. Ödeme yok, taahhüt yok; sadece ne istediğini bilmek istiyoruz.</p>
+        <p class="lead">İlk üretim sınırlı. Sıra, kayıt sırasına göre. Ödeme yok, taahhüt yok.</p>
         <div class="perks">
           <div class="glass"><b>01</b>Fiyat ve tarih açıklanınca ilk sen öğren</div>
-          <div class="glass"><b>02</b>Cevapların hangi paketin üretileceğini belirlesin</div>
+          <div class="glass"><b>02</b>Hangi kasa ve renk üretilecek, sen belirle</div>
           <div class="glass"><b>03</b>Prototip test grubuna katılma şansı</div>
         </div>
       </div>
@@ -468,58 +464,22 @@ footer{position:relative;z-index:3;padding:60px 6vw;border-top:1px solid var(--l
             <div><label class="lbl" for="ad">Adın</label><input id="ad" name="ad" type="text" autocomplete="name" maxlength="80"></div>
             <div><label class="lbl" for="eposta">E-posta <small>(zorunlu)</small></label><input id="eposta" name="eposta" type="email" autocomplete="email" required maxlength="120"></div>
           </div>
-          <div class="row">
-            <div><label class="lbl" for="sehir">Şehir</label><input id="sehir" name="sehir" type="text" autocomplete="address-level2" maxlength="60"></div>
-            <fieldset><legend>Daha önce split kullandın mı?</legend>
-              <div class="chips"><label><input type="radio" name="deneyim" value="evet"><span>Evet</span></label><label><input type="radio" name="deneyim" value="hayir"><span>Hayır, ilk olacak</span></label></div>
-            </fieldset>
-          </div>
-
           <fieldset><legend>Paket</legend>
             <div class="chips">
-              <label><input type="radio" name="paket" value="kit"><span>Kit (lehimlerim)</span></label>
               <label><input type="radio" name="paket" value="hazir" checked><span>Hazır</span></label>
               <label><input type="radio" name="paket" value="iskelet"><span>İskelet</span></label>
+              <label><input type="radio" name="paket" value="kit"><span>Kit (lehimlerim)</span></label>
             </div>
           </fieldset>
-
-          <fieldset><legend>Bağlantı</legend>
-            <div class="chips">
-              <label><input type="radio" name="baglanti" value="kablolu"><span>Kablolu</span></label>
-              <label><input type="radio" name="baglanti" value="kablosuz"><span>Kablosuz (Bluetooth)</span></label>
-              <label><input type="radio" name="baglanti" value="farketmez" checked><span>Fark etmez</span></label>
-            </div>
-          </fieldset>
-
-          <div class="row">
-            <fieldset><legend>Switch hissi</legend>
-              <div class="chips">
-                <label><input type="radio" name="switch" value="lineer"><span>Lineer</span></label>
-                <label><input type="radio" name="switch" value="tactile"><span>Tactile</span></label>
-                <label><input type="radio" name="switch" value="clicky"><span>Clicky</span></label>
-                <label><input type="radio" name="switch" value="bilmiyorum" checked><span>Bilmiyorum</span></label>
-              </div>
-            </fieldset>
-            <fieldset><legend>Tuş takımı</legend>
-              <div class="chips">
-                <label><input type="radio" name="keycap" value="blank"><span>Yazısız</span></label>
-                <label><input type="radio" name="keycap" value="tr-q" checked><span>Türkçe Q baskılı</span></label>
-                <label><input type="radio" name="keycap" value="tr-f"><span>Türkçe F baskılı</span></label>
-              </div>
-            </fieldset>
-          </div>
-
           <div class="row">
             <fieldset><legend>Kasa</legend>
               <div class="chips">
-                <label><input type="radio" name="renk" value="grafit" checked><span>Grafit</span></label>
-                <label><input type="radio" name="renk" value="bambu"><span>Bambu</span></label>
+                <label><input type="radio" name="renk" value="bambu" checked><span>Bambu</span></label>
                 <label><input type="radio" name="renk" value="beyaz"><span>Beyaz</span></label>
                 <label><input type="radio" name="renk" value="metal"><span>Metal</span></label>
-                <label><input type="radio" name="renk" value="duman"><span>Duman</span></label>
               </div>
             </fieldset>
-            <fieldset><legend>Tuş rengi</legend>
+            <fieldset><legend>Tuş takımı</legend>
               <div class="chips">
                 <label><input type="radio" name="tus_renk" value="fildisi" checked><span>Fildişi</span></label>
                 <label><input type="radio" name="tus_renk" value="gece"><span>Gece</span></label>
@@ -527,24 +487,35 @@ footer{position:relative;z-index:3;padding:60px 6vw;border-top:1px solid var(--l
               </div>
             </fieldset>
           </div>
-
-          <fieldset><legend>Bu klavyeye en fazla ne öderdin? <small>(dürüst ol, fiyatı bu belirleyecek)</small></legend>
-            <div class="range"><input type="range" id="fiyat" name="fiyat" min="1500" max="12000" step="250" value="4500" aria-describedby="fiyatout"><output id="fiyatout" for="fiyat">4.500 ₺</output></div>
-          </fieldset>
-
-          <fieldset><legend>Ne için kullanacaksın? <small>(birden fazla)</small></legend>
+          <div class="row">
+            <fieldset><legend>Baskı</legend>
+              <div class="chips">
+                <label><input type="radio" name="keycap" value="tr-q" checked><span>Türkçe Q</span></label>
+                <label><input type="radio" name="keycap" value="tr-f"><span>Türkçe F</span></label>
+                <label><input type="radio" name="keycap" value="blank"><span>Yazısız</span></label>
+              </div>
+            </fieldset>
+            <fieldset><legend>Bağlantı</legend>
+              <div class="chips">
+                <label><input type="radio" name="baglanti" value="kablolu"><span>Kablolu</span></label>
+                <label><input type="radio" name="baglanti" value="kablosuz"><span>Kablosuz</span></label>
+                <label><input type="radio" name="baglanti" value="farketmez" checked><span>Fark etmez</span></label>
+              </div>
+            </fieldset>
+          </div>
+          <fieldset><legend>Seni en çok ne zorluyor? <small>(birden fazla)</small></legend>
             <div class="chips">
-              <label><input type="checkbox" name="kullanim" value="yazilim"><span>Yazılım</span></label>
-              <label><input type="checkbox" name="kullanim" value="yazi"><span>Yazı / çeviri</span></label>
-              <label><input type="checkbox" name="kullanim" value="oyun"><span>Oyun</span></label>
-              <label><input type="checkbox" name="kullanim" value="agri"><span>Bilek / omuz ağrısı</span></label>
-              <label><input type="checkbox" name="kullanim" value="tasarim"><span>Tasarım</span></label>
+              <label><input type="checkbox" name="agri" value="bilek"><span>Bilek</span></label>
+              <label><input type="checkbox" name="agri" value="omuz"><span>Omuz / boyun</span></label>
+              <label><input type="checkbox" name="agri" value="serce"><span>Serçe parmak</span></label>
+              <label><input type="checkbox" name="agri" value="yok"><span>Hiçbiri, merak ediyorum</span></label>
             </div>
           </fieldset>
-
+          <fieldset><legend>En fazla ne öderdin? <small>(dürüst ol, fiyatı bu belirleyecek)</small></legend>
+            <div class="range"><input type="range" id="fiyat" name="fiyat" min="1500" max="12000" step="250" value="4500" aria-describedby="fiyatout"><output id="fiyatout" for="fiyat">4.500 ₺</output></div>
+          </fieldset>
           <div><label class="lbl" for="not">Eklemek istediğin? <small>(isteğe bağlı)</small></label><textarea id="not" name="not" maxlength="1000" placeholder="Hayalindeki özellik, endişen, sorun…"></textarea></div>
           <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-
           <label class="consent"><input type="checkbox" name="kvkk" required><span>E-postamın yalnızca İKİZ ön talebi ve lansman haberleri için kullanılmasını kabul ediyorum. İstediğim an çıkabilirim.</span></label>
           <div class="err" id="err" role="alert"></div>
           <button class="btn submit" type="submit">Sırama kaydet →</button>
@@ -563,12 +534,11 @@ footer{position:relative;z-index:3;padding:60px 6vw;border-top:1px solid var(--l
     <div class="kicker reveal">SSS</div>
     <h2 class="big reveal">Merak edilenler</h2>
     <div class="faq">
-      <details class="glass reveal"><summary>Ne zaman çıkıyor?</summary><p>Prototipler şu an montaj ve test aşamasında. Talep toplandıkça ilk üretimin tarihini ve fiyatını önce bu listeye duyuracağız.</p></details>
       <details class="glass reveal"><summary>Şimdi para ödüyor muyum?</summary><p>Hayır. Bu bir ön talep listesi: ödeme yok, taahhüt yok. Fiyat açıklandığında almak isteyip istemediğine sen karar verirsin.</p></details>
-      <details class="glass reveal"><summary>Split klavyeye alışmak zor mu?</summary><p>İlk günlerde yavaşlarsın, bu normal. Çoğu kullanıcı birkaç hafta içinde eski hızına döner. Kutuyla birlikte Türkçe bir alışma planı da gelecek.</p></details>
-      <details class="glass reveal"><summary>Tenting ayakları ve bilek desteği kutuda mı?</summary><p>Tenting ayakları her pakette var. Ceviz bilek desteği ve örgülü kablo seti ayrı aksesuar olacak; formda ilgini belirtirsen ilk üretime göre ayarlarız.</p></details>
-      <details class="glass reveal"><summary>Garanti ve servis?</summary><p>Türkiye'de satılan her ürün gibi 2 yıl garantili olacak. Montaj ve servis burada; arızada yurt dışına göndermen gerekmeyecek.</p></details>
-      <details class="glass reveal"><summary>E-postamı ne için kullanacaksınız?</summary><p>Sadece İKİZ ön talebi ve lansman haberleri için. Üçüncü kişilerle paylaşmıyoruz; her e-postada tek tıkla çıkış var.</p></details>
+      <details class="glass reveal"><summary>Ne zaman çıkıyor?</summary><p>Prototipler montaj ve test aşamasında. Tarihi ve fiyatı önce bu listeye duyuracağız.</p></details>
+      <details class="glass reveal"><summary>Alışmak ne kadar sürer?</summary><p>İlk günlerde yavaşlarsın. Çoğu kişi birkaç hafta içinde eski hızına döner. Kutudan Türkçe bir alışma planı çıkar.</p></details>
+      <details class="glass reveal"><summary>Tenting ayakları ve bilek yastığı kutuda mı?</summary><p>Tenting ayakları kasanın parçası, her pakette var. Bilek yastığı Hazır pakette; diğerlerine aksesuar olarak eklenebilecek.</p></details>
+      <details class="glass reveal"><summary>Garanti ve servis?</summary><p>2 yıl garanti. Montaj, servis ve yedek parça Türkiye'de; arızada yurt dışına göndermen gerekmez.</p></details>
     </div>
   </section>
 </main>
@@ -584,13 +554,70 @@ footer{position:relative;z-index:3;padding:60px 6vw;border-top:1px solid var(--l
 const ENDPOINT = '';
 
 if (/Chrome|Chromium|Edg\//.test(navigator.userAgent) && !/Firefox/.test(navigator.userAgent)) document.documentElement.classList.add('chromium');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches, MOB = matchMedia('(max-width: 720px)').matches;
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 
-const f = document.getElementById('f'), err = document.getElementById('err');
-const out = document.getElementById('fiyatout'), rng = document.getElementById('fiyat');
+// ---------- hero: crossfade finishes, idle cycle ----------
+const pics = $$('#pics img'), btns = $$('.finish button');
+addEventListener('load', () => pics.forEach(p => p.dataset.src && (p.src = p.dataset.src)));
+const pick = k => { pics.forEach(p => { if (p.dataset.k === k && !p.src) p.src = p.dataset.src; p.classList.toggle('on', p.dataset.k === k); });
+  btns.forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k)); };
+let hi = 0; const auto = reduced ? 0 : setInterval(() => { if (!document.hidden && scrollY < innerHeight) pick(btns[hi = (hi + 1) % btns.length].dataset.k); }, 4500);
+btns.forEach(b => b.onclick = () => { clearInterval(auto); pick(b.dataset.k); });
+
+// ---------- looping clips: load + play only while on screen ----------
+const vis = new IntersectionObserver(es => es.forEach(e => { const v = e.target;
+  if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; if (!reduced) v.play().catch(() => {}); } else v.pause(); }), { threshold: .3 });
+$$('video[data-src]').forEach(v => { v.addEventListener('playing', () => v.previousElementSibling.style.opacity = 0); vis.observe(v); });
+const rail = $('#rail');
+$$('.railnav button').forEach(b => b.onclick = () => rail.scrollBy({ left: b.dataset.d * rail.firstElementChild.offsetWidth * 1.05, behavior: 'smooth' }));
+
+// ---------- explode player: tap to take apart / put back ----------
+const X = MOB ? '_m' : '';
+const TAGS = [['Kasa', 'kasa ve katlanır ayaklar'], ['Devre kartı', 'hot-swap soketli'], ['Kontrolcü', 'USB-C · QMK / VIA'], ['Plaka', "switch'leri sabitler"], ['Switch', 'MX uyumlu'], ['Tuş takımı', 'Türkçe Q / F']];
+const player = $('#player'), vO = $('#vOpen'), vC = $('#vClose'), play = $('#play'), poster = $('#poster');
+poster.src = `img/ex_first${X}.webp`;
+$('#legend').innerHTML = TAGS.map(([t], n) => `<li><b>0${n + 1}</b>${t}</li>`).join('');
+const tags = TAGS.map(([t, s], n) => { const el = document.createElement('div'); el.className = 'tag glass dark'; el.innerHTML = `<b>0${n + 1}</b><span>${t}</span> <small>${s}</small>`; player.append(el); return el; });
+let L = null;
+// labels json = projected layer anchors at the last frame, bottom layer first; keep tags one tag-height apart
+const place = () => { if (!L) return; const h = player.clientHeight, gap = MOB ? 30 : 46; let prev = 1e9;
+  tags.forEach((el, n) => { const y = prev = Math.min(L[n][1] * h, prev - gap); el.style.left = `calc(${L[n][0] * 100}% + 34px)`; el.style.top = y + 'px'; }); };
+fetch(`img/labels${X}.json`).then(r => r.json()).then(j => { L = j; place(); }); addEventListener('resize', place);
+let open = false, busy = false;
+const showTags = on => tags.forEach((el, n) => setTimeout(() => el.classList.toggle('on', on), on ? n * 90 : 0));
+function done() { open = !open; busy = false; play.textContent = open ? 'Birleştir ↙' : 'Parçala ↗'; if (open) showTags(true); }
+async function toggle() {
+  if (busy) return; busy = true; const v = open ? vC : vO, o = open ? vO : vC;
+  showTags(false); play.textContent = open ? 'Birleşiyor…' : 'Parçalanıyor…';
+  const still = () => { poster.src = `img/ex_${open ? 'first' : 'last'}${X}.webp`; v.classList.remove('on'); o.classList.remove('on'); done(); };
+  if (reduced) return still();
+  v.currentTime = 0;
+  try { await v.play(); } catch { return still(); }
+  v.classList.add('on'); o.classList.remove('on'); v.onended = done;
+}
+play.onclick = toggle;
+new IntersectionObserver((es, ob) => es.forEach(e => { if (e.isIntersecting) { vO.src = `img/explode${X}.mp4`; vC.src = `img/assemble${X}.mp4`; ob.disconnect(); } }), { rootMargin: '600px' }).observe(player);
+new IntersectionObserver((es, ob) => es.forEach(e => { if (e.isIntersecting && !open) { setTimeout(toggle, 400); ob.disconnect(); } }), { threshold: .6 }).observe(player);
+
+// ---------- configurator: pre-rendered case x keycap combos ----------
+const CASES = { bambu: 'Lamine bambu kasa', beyaz: 'Parlak beyaz kasa', metal: 'Fırçalanmış alüminyum kasa' };
+const CAPS = { fildisi: ['Fildişi', 'krem tuşlar, kehribar vurgu'], gece: ['Gece', 'koyu tuşlar, mercan vurgu'], adacayi: ['Adaçayı', 'yeşil tonlar, tereyağı vurgu'] };
+const cap1 = s => s[0].toLocaleUpperCase('tr') + s.slice(1), val = n => $(`input[name=${n}]:checked`).value;
+let front = $('#cfgA'), back = $('#cfgB');
+$$('input[name=c_case],input[name=c_caps]').forEach(r => r.addEventListener('change', () => {
+  const c = val('c_case'), k = val('c_caps'), im = back;
+  im.onload = () => { im.style.opacity = 1; front.style.opacity = 0; [front, back] = [im, front]; };
+  im.src = `img/cfg_${c}_${k}.webp`;
+  $('#cfgName').innerHTML = `${cap1(c)} · ${CAPS[k][0]}<small>${CASES[c]}, ${CAPS[k][1]}</small>`;
+}));
+$('#cfgGo').onclick = () => { $(`input[name=renk][value=${val('c_case')}]`).checked = true; $(`input[name=tus_renk][value=${val('c_caps')}]`).checked = true; };
+
+// ---------- form ----------
+const f = $('#f'), err = $('#err'), out = $('#fiyatout'), rng = $('#fiyat');
 const fmt = v => Number(v).toLocaleString('tr-TR') + ' ₺' + (v == rng.max ? '+' : '');
 rng.oninput = () => out.textContent = fmt(rng.value);
-document.querySelectorAll('[data-pack]').forEach(a => a.addEventListener('click', () => { f.querySelector(`input[name=paket][value=${a.dataset.pack}]`).checked = true; }));
-
+$$('[data-pack]').forEach(a => a.addEventListener('click', () => { $(`input[name=paket][value=${a.dataset.pack}]`).checked = true; }));
 f.addEventListener('submit', async e => {
   e.preventDefault(); err.textContent = '';
   const d = new FormData(f);
@@ -598,7 +625,7 @@ f.addEventListener('submit', async e => {
   const email = String(d.get('eposta') || '').trim();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { err.textContent = 'Geçerli bir e-posta yaz.'; f.eposta.focus(); return; }
   if (!d.get('kvkk')) { err.textContent = 'Devam etmek için onay kutusunu işaretle.'; return; }
-  const data = Object.fromEntries([...new Set(d.keys())].filter(k => k !== 'website').map(k => [k, k === 'kullanim' ? d.getAll(k) : d.get(k)]));
+  const data = Object.fromEntries([...new Set(d.keys())].filter(k => k !== 'website').map(k => [k, k === 'agri' ? d.getAll(k) : d.get(k)]));
   data.eposta = email; data.zaman = new Date().toISOString(); data.kaynak = location.href;
   const btn = f.querySelector('button[type=submit]'); btn.disabled = true; btn.textContent = 'Kaydediliyor…';
   try {
@@ -609,108 +636,19 @@ f.addEventListener('submit', async e => {
       const all = JSON.parse(localStorage.getItem('ikiz-talepler') || '[]'); all.push(data);
       localStorage.setItem('ikiz-talepler', JSON.stringify(all));
     }
-    f.style.display = 'none'; document.getElementById('done').classList.add('on');
+    f.style.display = 'none'; $('#done').classList.add('on');
   } catch (x) {
     err.textContent = 'Kaydedemedik, bağlantını kontrol edip tekrar dener misin?';
     btn.disabled = false; btn.textContent = 'Sırama kaydet →';
   }
 });
-document.getElementById('share').onclick = async () => {
+$('#share').onclick = async () => {
   const u = location.href.split('#')[0];
   if (navigator.share) navigator.share({ title: 'İKİZ split klavye', text: 'Türkçe için yapılmış split klavye, ön talep açık:', url: u }).catch(() => {});
-  else { await navigator.clipboard.writeText(u); document.getElementById('share').textContent = 'Link kopyalandı ✓'; }
+  else { await navigator.clipboard.writeText(u); $('#share').textContent = 'Link kopyalandı ✓'; }
 };
 const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), { threshold: .12 });
-document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+$$('.reveal').forEach(el => io.observe(el));
 </script>
-
-<script type="module">
-const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-// ---------- hero finishes: crossfade, lazy-load the others after first paint ----------
-const pics = [...document.querySelectorAll('#pics img')], btns = [...document.querySelectorAll('.finish button')];
-addEventListener('load', () => pics.forEach(p => p.dataset.src && (p.src = p.dataset.src)));
-const pick = k => { pics.forEach(p => { if (p.dataset.k === k && !p.src) p.src = p.dataset.src; p.classList.toggle('on', p.dataset.k === k); });
-  btns.forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k)); };
-btns.forEach(b => b.onclick = () => { pick(b.dataset.k); clearInterval(auto); });
-let i = 0; const auto = reduced ? 0 : setInterval(() => { if (document.hidden || scrollY > innerHeight) return; pick(btns[i = (i + 1) % btns.length].dataset.k); }, 4200);
-
-// ---------- explode player: click to take apart / put back together ----------
-const TAGS = [['Kasa', 'tek parça, yuvarlatılmış'], ['Devre kartı', '35 tuş / yarı'], ['Kontrolcü', 'USB-C · QMK / VIA'], ['Plaka', "switch'leri sabitler"], ['Switch', 'MX uyumlu, hot-swap'], ['Tuş takımı', 'Türkçe Q / F']];
-const MOB = matchMedia('(max-width: 720px)').matches, X = MOB ? '_m' : '';
-const player = document.getElementById('player'), vO = document.getElementById('vOpen'), vC = document.getElementById('vClose'), btn = document.getElementById('play'), poster = document.getElementById('poster');
-vO.src = `img/explode${X}.mp4`; vC.src = `img/assemble${X}.mp4`; poster.src = `img/ex_first${X}.webp`;
-document.getElementById('legend').innerHTML = TAGS.map(([t], n) => `<li><b>0${n + 1}</b>${t}</li>`).join('');
-const tags = TAGS.map(([t, s], n) => { const el = document.createElement('div'); el.className = 'tag glass'; el.innerHTML = `<b>0${n + 1}</b><span>${t}</span> <small>${s}</small>`; player.append(el); return el; });
-let L = null;
-// labels.json = projected layer anchors at the last frame, bottom layer first; keep tags at least one tag-height apart
-const place = () => { if (!L) return; const h = player.clientHeight, gap = MOB ? 28 : 46; let prev = 1e9;
-  tags.forEach((el, n) => { const y = prev = Math.min(L[n][1] * h, prev - gap); el.style.left = `calc(${L[n][0] * 100}% + 34px)`; el.style.top = y + 'px'; }); };
-fetch(`img/labels${X}.json`).then(r => r.json()).then(j => { L = j; place(); }); addEventListener('resize', place);
-let open = false, busy = false;
-const showTags = on => tags.forEach((el, n) => setTimeout(() => el.classList.toggle('on', on), on ? n * 90 : 0));
-async function toggle() {
-  if (busy) return; busy = true; const v = open ? vC : vO, o = open ? vO : vC;
-  showTags(false); btn.textContent = open ? 'Birleşiyor…' : 'Parçalanıyor…';
-  if (reduced) { poster.src = `img/ex_${open ? 'first' : 'last'}${X}.webp`; return done(); }
-  v.currentTime = 0;
-  try { await v.play(); } catch { poster.src = `img/ex_${open ? 'first' : 'last'}${X}.webp`; return done(); }
-  v.classList.add('on'); o.classList.remove('on'); v.onended = done;
-}
-function done() { open = !open; busy = false; btn.textContent = open ? 'Birleştir ↙' : 'Parçala ↗'; if (open) showTags(true); }
-btn.onclick = toggle;
-// preload when near, play once on first view: the page moves without scroll-scrubbing
-new IntersectionObserver((es, ob) => es.forEach(e => { if (e.isIntersecting) { vO.preload = vC.preload = 'auto'; vO.load(); vC.load(); ob.disconnect(); } }), { rootMargin: '600px' }).observe(player);
-new IntersectionObserver((es, ob) => es.forEach(e => { if (e.isIntersecting && !open) { setTimeout(toggle, 400); ob.disconnect(); } }), { threshold: .6 }).observe(player);
-
-// ---------- close-up loops: play only what's on screen ----------
-const vis = new IntersectionObserver(es => es.forEach(e => { const v = e.target;
-  if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause(); }), { threshold: .35 });
-document.querySelectorAll('.clip video').forEach(v => { v.addEventListener('playing', () => v.previousElementSibling.style.opacity = 0); vis.observe(v); });
-const rail = document.getElementById('rail');
-document.querySelectorAll('.railnav button').forEach(b => b.onclick = () => rail.scrollBy({ left: b.dataset.d * rail.firstElementChild.offsetWidth * 1.05, behavior: 'smooth' }));
-
-// ---------- configurator: crossfade between pre-rendered case x keycap combos ----------
-const CASES = { grafit: 'Siyah anodize kasa', bambu: 'Doğal bambu kasa', beyaz: 'Parlak beyaz kasa', metal: 'Fırçalanmış alüminyum kasa', duman: 'Şeffaf duman kasa' };
-const CAPS = { fildisi: ['Fildişi', 'krem tuşlar, kehribar vurgu'], gece: ['Gece', 'koyu tuşlar, mercan vurgu'], adacayi: ['Adaçayı', 'yeşil tonlar, tereyağı vurgu'] };
-const cap = s => s[0].toLocaleUpperCase('tr') + s.slice(1);
-let front = document.getElementById('cfgA'), back = document.getElementById('cfgB');
-const val = n => document.querySelector(`input[name=${n}]:checked`).value;
-document.querySelectorAll('input[name=c_case],input[name=c_caps]').forEach(r => r.addEventListener('change', () => {
-  const c = val('c_case'), k = val('c_caps'), im = back;
-  im.onload = () => { im.style.opacity = 1; front.style.opacity = 0; [front, back] = [im, front]; };
-  im.src = `img/cfg_${c}_${k}.webp`;
-  document.getElementById('cfgName').innerHTML = `${cap(c)} · ${CAPS[k][0]}<small>${CASES[c]}, ${CAPS[k][1]}</small>`;
-}));
-document.getElementById('cfgGo').onclick = () => {
-  document.querySelector(`input[name=renk][value=${val('c_case')}]`).checked = true;
-  document.querySelector(`input[name=tus_renk][value=${val('c_caps')}]`).checked = true;
-};
-
-// ---------- Glassen lens (desktop only): elastic glass orb refracting a Ğ ----------
-(async () => {
-  if (innerWidth < 900 || !document.createElement('canvas').getContext('webgl2')) return;
-  try {
-    const { createGlass } = await import('https://cdn.jsdelivr.net/npm/glassen@0.2.0/dist/index.js');
-    const box = document.getElementById('lensbox'), orb = document.getElementById('orb'); box.hidden = false;
-    const src = Object.assign(document.createElement('canvas'), { width: 512, height: 512 }), g = src.getContext('2d');
-    let version = 0, notify = () => {};
-    await createGlass(orb.querySelector('canvas'), { appearance: 'dark', refraction: 1, dispersion: 1, shadow: 0,
-      source: { sample: () => ({ image: src, version }), subscribe: n => (notify = n, () => notify = () => {}) } });
-    const draw = now => {
-      const t = reduced ? 0 : now / 1000;
-      if (scrollY < innerHeight) {
-        g.clearRect(0, 0, 512, 512);
-        g.save(); g.translate(256 + Math.sin(t * .9) * 26, 262 + Math.cos(t * .7) * 18); g.rotate(Math.sin(t * .5) * .12);
-        const gr = g.createLinearGradient(-150, -150, 150, 150); gr.addColorStop(0, '#ffd187'); gr.addColorStop(.5, '#ffb547'); gr.addColorStop(1, '#ff6b4a');
-        g.fillStyle = gr; g.font = '800 300px Unbounded, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('Ğ', 0, 20); g.restore();
-        version++; notify();
-      }
-      requestAnimationFrame(draw);
-    };
-    requestAnimationFrame(draw);
-  } catch (x) { console.warn('glass lens disabled:', x); document.getElementById('lensbox').hidden = true; }
-})();
-</script>
-
 </body>
 </html>
