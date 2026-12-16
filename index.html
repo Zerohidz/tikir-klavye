@@ -9,11 +9,11 @@
 <meta name="theme-color" content="#09090c">
 <meta property="og:title" content="İKİZ: İki yarı. Tek ritim.">
 <meta property="og:description" content="Türkçe için yapılmış split klavye. Ön talep açık.">
-<meta property="og:image" content="img/hero_bambu.webp">
+<meta property="og:image" content="img/hero_grafit.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/hero_bambu.webp">
+<link rel="preload" as="image" href="img/hero_grafit.webp">
 <style>
 :root{
   --bg:#09090c; --ink:#f5f3ee; --soft:#dedbe4; --mute:#b3afbd; --line:rgba(255,255,255,.13);
@@ -283,9 +283,10 @@ footer{position:relative;z-index:3;padding:60px 6vw;border-top:1px solid var(--l
 <section id="hero" aria-label="Tanıtım" style="padding:0;max-width:none">
   <div id="top"></div>
   <div class="pics" id="pics">
-    <img class="on" data-k="bambu" src="img/hero_bambu.webp" alt="Bambu kasalı İKİZ split klavye" fetchpriority="high">
+    <img class="on" data-k="grafit" src="img/hero_grafit.webp" alt="Mat grafit kasalı İKİZ split klavye" fetchpriority="high">
+    <img data-k="bambu" data-src="img/hero_bambu.webp" alt="Bambu kasalı İKİZ">
+    <img data-k="duman" data-src="img/hero_duman.webp" alt="Füme şeffaf kasalı İKİZ">
     <img data-k="beyaz" data-src="img/hero_beyaz.webp" alt="Parlak beyaz kasalı İKİZ">
-    <img data-k="metal" data-src="img/hero_metal.webp" alt="Alüminyum kasalı İKİZ">
   </div>
   <div class="copy">
     <span class="eyebrow glass">İlk üretim için ön talep açık</span>
@@ -294,9 +295,10 @@ footer{position:relative;z-index:3;padding:60px 6vw;border-top:1px solid var(--l
     <div class="ctas"><a class="btn" href="#sira">Sıraya gir, ücretsiz</a><a class="btn ghost" href="#ergonomi">Nasıl hissettirir?</a></div>
   </div>
   <div class="finish glass liquid" role="group" aria-label="Kasa">
-    <button data-k="bambu" aria-pressed="true"><i class="sw" style="background:linear-gradient(135deg,#e2bd85,#b4884f)"></i>Bambu</button>
+    <button data-k="grafit" aria-pressed="true"><i class="sw" style="background:linear-gradient(135deg,#3a3a40,#121214)"></i>Grafit</button>
+    <button data-k="bambu" aria-pressed="false"><i class="sw" style="background:linear-gradient(135deg,#e2bd85,#b4884f)"></i>Bambu</button>
+    <button data-k="duman" aria-pressed="false"><i class="sw" style="background:linear-gradient(135deg,rgba(150,155,165,.85),rgba(60,63,70,.9))"></i>Duman</button>
     <button data-k="beyaz" aria-pressed="false"><i class="sw" style="background:#f2f0ec"></i>Beyaz</button>
-    <button data-k="metal" aria-pressed="false"><i class="sw" style="background:linear-gradient(135deg,#e5e7ea,#8d9096)"></i>Metal</button>
   </div>
 </section>
 
@@ -328,7 +330,7 @@ footer{position:relative;z-index:3;padding:60px 6vw;border-top:1px solid var(--l
     <div class="reveal">
       <div class="kicker">Ergonomi</div>
       <h2 class="big">Bir çevir.<br><em>Bilekler düz.</em></h2>
-      <p class="lead">Kenardaki ayakları çevir, klavye yaklaşık 10° eğilir ve avuçların el sıkışır gibi yana döner. Alet yok, ek kit yok.</p>
+      <p class="lead">Kenardaki ayakları çevir, klavye yaklaşık 9° eğilir ve avuçların el sıkışır gibi yana döner. Alet yok, ek kit yok.</p>
     </div>
     <div class="ergo">
       <figure class="frame main reveal"><img src="img/loop_tent.webp" alt=""><video data-src="img/loop_tent.mp4" muted loop playsinline preload="none" aria-label="Ayaklar açılıyor, iki yarı eğiliyor"></video>
@@ -337,7 +339,7 @@ footer{position:relative;z-index:3;padding:60px 6vw;border-top:1px solid var(--l
       <figure class="frame side reveal"><img src="img/tent.webp" alt="Eğimli iki yarı ve kumaş bilek yastıkları" loading="lazy"><figcaption class="cap glass dark">Bilek yastığı<small>Yumuşak kumaş, kaymaz taban</small></figcaption></figure>
     </div>
     <div class="specs">
-      <div class="glass reveal"><div class="v">~10<small>°</small></div><b>Tenting</b><span>İç ayakları aç, eğim gelir. Kapat, düz kullan.</span></div>
+      <div class="glass reveal"><div class="v">~9<small>°</small></div><b>Tenting</b><span>İç ayakları aç, eğim gelir. Kapat, düz kullan.</span></div>
       <div class="glass reveal"><div class="v">0–∞<small>cm</small></div><b>Aralık</b><span>Yarılar arası tek kablo. İstediğin genişlik, istediğin açı.</span></div>
       <div class="glass reveal"><div class="v">5<small>tuş</small></div><b>Her başparmağa</b><span>En sık kullandığın tuşlar en güçlü parmakta.</span></div>
     </div>
@@ -376,17 +378,18 @@ footer{position:relative;z-index:3;padding:60px 6vw;border-top:1px solid var(--l
   <section id="tasarla">
     <div class="reveal">
       <div class="kicker">Kendininkini yap</div>
-      <h2 class="big">Üç kasa.<br><em>Üç tuş takımı.</em></h2>
+      <h2 class="big">Dört kasa.<br><em>Üç tuş takımı.</em></h2>
       <p class="lead">Hangisi üretilsin? En çok seçilen kombinasyonlar ilk partiye girer. Seçimin forma da işlenir.</p>
     </div>
     <div class="cfg">
-      <div class="frame view reveal"><img id="cfgA" src="img/cfg_bambu_fildisi.webp" alt="Seçilen kombinasyonla İKİZ"><img id="cfgB" alt="" style="opacity:0"></div>
+      <div class="frame view reveal"><img id="cfgA" src="img/cfg_grafit_fildisi.webp" alt="Seçilen kombinasyonla İKİZ"><img id="cfgB" alt="" style="opacity:0"></div>
       <div class="panel glass reveal">
-        <div class="name" id="cfgName">Bambu · Fildişi<small>Lamine bambu kasa, krem tuşlar, kehribar vurgu</small></div>
+        <div class="name" id="cfgName">Grafit · Fildişi<small>Mat grafit kasa, krem tuşlar, kehribar vurgu</small></div>
         <fieldset><legend class="lbl">Kasa</legend><div class="chips">
-          <label><input type="radio" name="c_case" value="bambu" checked><span><i class="sw" style="background:linear-gradient(135deg,#e2bd85,#b4884f)"></i>Bambu</span></label>
+          <label><input type="radio" name="c_case" value="grafit" checked><span><i class="sw" style="background:linear-gradient(135deg,#3a3a40,#121214)"></i>Grafit</span></label>
+          <label><input type="radio" name="c_case" value="bambu"><span><i class="sw" style="background:linear-gradient(135deg,#e2bd85,#b4884f)"></i>Bambu</span></label>
+          <label><input type="radio" name="c_case" value="duman"><span><i class="sw" style="background:linear-gradient(135deg,rgba(150,155,165,.85),rgba(60,63,70,.9))"></i>Duman</span></label>
           <label><input type="radio" name="c_case" value="beyaz"><span><i class="sw" style="background:#f2f0ec"></i>Beyaz</span></label>
-          <label><input type="radio" name="c_case" value="metal"><span><i class="sw" style="background:linear-gradient(135deg,#e5e7ea,#8d9096)"></i>Metal</span></label>
         </div></fieldset>
         <fieldset><legend class="lbl">Tuş takımı</legend><div class="chips">
           <label><input type="radio" name="c_caps" value="fildisi" checked><span><i class="cap3"><i style="background:#ece6da"></i><i style="background:#3b3a40"></i><i style="background:#ff9a2e"></i></i>Fildişi</span></label>
@@ -474,9 +477,10 @@ footer{position:relative;z-index:3;padding:60px 6vw;border-top:1px solid var(--l
           <div class="row">
             <fieldset><legend>Kasa</legend>
               <div class="chips">
-                <label><input type="radio" name="renk" value="bambu" checked><span>Bambu</span></label>
+                <label><input type="radio" name="renk" value="grafit" checked><span>Grafit</span></label>
+                <label><input type="radio" name="renk" value="bambu"><span>Bambu</span></label>
+                <label><input type="radio" name="renk" value="duman"><span>Duman</span></label>
                 <label><input type="radio" name="renk" value="beyaz"><span>Beyaz</span></label>
-                <label><input type="radio" name="renk" value="metal"><span>Metal</span></label>
               </div>
             </fieldset>
             <fieldset><legend>Tuş takımı</legend>
@@ -601,7 +605,7 @@ new IntersectionObserver((es, ob) => es.forEach(e => { if (e.isIntersecting) { v
 new IntersectionObserver((es, ob) => es.forEach(e => { if (e.isIntersecting && !open) { setTimeout(toggle, 400); ob.disconnect(); } }), { threshold: .6 }).observe(player);
 
 // ---------- configurator: pre-rendered case x keycap combos ----------
-const CASES = { bambu: 'Lamine bambu kasa', beyaz: 'Parlak beyaz kasa', metal: 'Fırçalanmış alüminyum kasa' };
+const CASES = { grafit: 'Mat grafit kasa, fasetli yüzey', bambu: 'Yağlı masif bambu kasa', duman: 'Füme şeffaf akrilik kasa', beyaz: 'Parlak beyaz kasa' };
 const CAPS = { fildisi: ['Fildişi', 'krem tuşlar, kehribar vurgu'], gece: ['Gece', 'koyu tuşlar, mercan vurgu'], adacayi: ['Adaçayı', 'yeşil tonlar, tereyağı vurgu'] };
 const cap1 = s => s[0].toLocaleUpperCase('tr') + s.slice(1), val = n => $(`input[name=${n}]:checked`).value;
 let front = $('#cfgA'), back = $('#cfgB');
