@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>İKİZ: Türkçe için yapılmış split klavye · Sıraya gir</title>
+<meta name="description" content="70 tuşlu, kolonlu dizilimli, Türkçe Q ve F için ayarlanmış ergonomik split klavye. İlk üretim için ön talep listesi.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#09090c">
+<meta property="og:title" content="İKİZ: İki yarı. Tek ritim.">
+<meta property="og:description" content="Türkçe için yapılmış split klavye. Ön talep açık.">
+<meta property="og:image" content="img/hero.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glassen@0.2.0/dist/style.css">
+<link rel="preload" as="image" href="img/seq/000.webp">
+<style>
+:root{
+  --bg:#09090c; --ink:#f3f1ec; --mute:#9b98a3; --line:rgba(255,255,255,.12);
+  --amber:#ffb547; --coral:#ff6b4a; --mint:#7cf2c9;
+  --r:26px;
+  --display:'Unbounded',system-ui,sans-serif; --body:'Manrope',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{font-family:var(--body);color:var(--ink);background:var(--bg);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+::selection{background:var(--amber);color:#000}
+a{color:inherit}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- background ---------- */
+
+.blobs{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.blobs i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.38;animation:drift 22s ease-in-out infinite alternate}
+.blobs i:nth-child(1){width:46vw;height:46vw;left:-12vw;top:-10vw;background:#5b3cff}
+.blobs i:nth-child(2){width:38vw;height:38vw;right:-10vw;top:30vh;background:var(--coral);animation-delay:-8s}
+.blobs i:nth-child(3){width:34vw;height:34vw;left:30vw;bottom:-18vw;background:var(--amber);opacity:.22;animation-delay:-14s}
+@keyframes drift{to{transform:translate(6vw,-4vw) scale(1.15)}}
+.grain{position:fixed;inset:-50%;z-index:50;pointer-events:none;opacity:.06;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain 1s steps(4) infinite}
+@keyframes grain{50%{transform:translate(3%,-2%)}}
+
+/* ---------- glass ---------- */
+.glass{
+  position:relative;
+  background:linear-gradient(140deg,rgba(255,255,255,.11),rgba(255,255,255,.025) 60%);
+  -webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);
+  border:1px solid var(--line);border-radius:var(--r);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(255,255,255,.06),inset 0 0 30px rgba(255,255,255,.03),0 30px 80px -30px rgba(0,0,0,.7);
+}
+.glass::before{ /* specular rim */
+  content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+  background:linear-gradient(135deg,rgba(255,255,255,.55),transparent 35%,transparent 65%,rgba(255,255,255,.18));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+}
+/* Chromium only: real refraction of what's behind (liquid glass). Other browsers keep the blur above. */
+.chromium .liquid{-webkit-backdrop-filter:url(#liquid) blur(6px) saturate(180%);backdrop-filter:url(#liquid) blur(6px) saturate(180%)}
+
+/* ---------- nav ---------- */
+nav{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:40;display:flex;align-items:center;gap:6px;padding:7px 7px 7px 20px;border-radius:999px;width:max-content;max-width:calc(100vw - 24px)}
+nav .logo{font-family:var(--display);font-weight:800;letter-spacing:.04em;font-size:15px;margin-right:14px;text-decoration:none}
+nav .logo b{color:var(--amber)}
+nav a.l{font-size:14px;color:var(--mute);text-decoration:none;padding:9px 12px;border-radius:999px;transition:.2s}
+nav a.l:hover{color:var(--ink);background:rgba(255,255,255,.06)}
+.btn{display:inline-flex;align-items:center;gap:8px;font:700 14px var(--body);color:#140c00;text-decoration:none;border:0;cursor:pointer;
+  padding:12px 20px;border-radius:999px;background:linear-gradient(180deg,#ffd187,var(--amber));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 8px 30px -6px rgba(255,181,71,.6);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 14px 40px -6px rgba(255,181,71,.8)}
+.btn.ghost{color:var(--ink);background:rgba(255,255,255,.06);box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+@media(max-width:720px){nav a.l{display:none}}
+
+/* ---------- hero (scroll-driven explode) ---------- */
+#hero{position:relative;height:520vh;z-index:2;padding:0;max-width:none}
+.stage{position:sticky;top:0;height:100vh;overflow:hidden;pointer-events:none}
+.phase{position:absolute;left:0;right:0;padding:0 6vw;opacity:0;transition:none;will-change:opacity,transform}
+.phase.p1{top:13vh;text-align:center}
+.phase.p2{top:16vh;left:auto;max-width:400px;right:0}
+.phase.p3{bottom:12vh;text-align:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);padding:8px 14px;border-radius:999px}
+.eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 12px var(--mint);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.3}}
+h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.02em;line-height:.95}
+h1{font-size:clamp(48px,8.4vw,128px);margin:22px 0 14px;
+  background:linear-gradient(180deg,#fff 30%,#a9a4b6);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 em,h2 em{font-style:normal;background:linear-gradient(90deg,var(--amber),var(--coral));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(16px,1.6vw,20px);color:#cfccd6;line-height:1.5;max-width:620px;margin:0 auto}
+.phase h2{font-size:clamp(34px,3.8vw,56px);margin-bottom:14px}
+.phase.p2 .lead{margin:0}
+.scrollhint{position:absolute;bottom:2vh;left:50%;transform:translateX(-50%);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:10px}
+.scrollhint span{width:1px;height:46px;background:linear-gradient(var(--ink),transparent);animation:sh 1.8s infinite}
+@keyframes sh{from{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}to{transform:scaleY(0);transform-origin:bottom}}
+.tag{position:absolute;left:0;top:0;font-size:13px;font-weight:700;white-space:nowrap;padding:8px 14px 8px 12px;border-radius:999px;display:flex;gap:10px;align-items:center;opacity:0;will-change:transform,opacity}
+.tag::after{content:"";position:absolute;left:-34px;top:50%;width:30px;height:1px;background:linear-gradient(270deg,rgba(255,255,255,.6),transparent)}
+.tag small{font-weight:500;color:var(--mute)}
+.tag b{font-family:var(--display);font-size:11px;color:var(--amber)}
+.lensbox .goop-orb>canvas{-webkit-mask:radial-gradient(closest-side,#000 38%,transparent 49%);mask:radial-gradient(closest-side,#000 38%,transparent 49%)}
+.lensbox{position:absolute;width:210px;pointer-events:auto;left:0;top:0;will-change:transform}
+.lenshint{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:6px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);white-space:nowrap}
+@media(max-width:720px){.lensbox{width:140px}.tag small{display:none}.phase.p2{top:auto;bottom:10vh;max-width:none;text-align:center}}
+
+/* ---------- content ---------- */
+main{position:relative;z-index:3}
+section{padding:120px 6vw;max-width:1280px;margin:0 auto}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--amber);margin-bottom:18px}
+h2.big{font-size:clamp(36px,5.4vw,80px);margin-bottom:22px}
+.marquee{overflow:hidden;padding:22px 0;border-block:1px solid var(--line);background:rgba(9,9,12,.5);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);position:relative;z-index:3}
+.marquee div{display:flex;gap:48px;width:max-content;animation:mq 38s linear infinite;font-family:var(--display);font-weight:600;font-size:clamp(16px,2vw,24px);color:#d9d5df}
+.marquee span::after{content:"✦";margin-left:48px;color:var(--amber)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:56px}
+.card{padding:30px;min-height:230px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.card .n{position:absolute;top:24px;right:26px;font-family:var(--display);font-size:13px;color:var(--mute)}
+.card h3{font-size:22px;line-height:1.15;margin-bottom:10px}
+.card p{color:#bdb9c6;line-height:1.55;font-size:15px}
+.card .art{position:absolute;top:26px;left:28px;font-family:var(--display);font-weight:800;font-size:64px;line-height:1;
+  background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,.15));-webkit-background-clip:text;background-clip:text;color:transparent}
+.c1{grid-column:span 4;min-height:300px}.c2{grid-column:span 2}.c3{grid-column:span 2}.c4{grid-column:span 2}.c5{grid-column:span 2}.c6{grid-column:span 6;min-height:180px}
+@media(max-width:900px){.bento>*{grid-column:span 6!important}}
+.stagger{position:absolute;top:30px;right:30px;display:flex;gap:7px;align-items:flex-start}
+.stagger i{width:26px;height:26px;border-radius:7px;background:rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.3);display:block}
+.stagger div{display:flex;flex-direction:column;gap:7px}
+
+.packs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:56px}
+@media(max-width:900px){.packs{grid-template-columns:1fr}}
+.pack{padding:32px;display:flex;flex-direction:column;gap:16px}
+.pack h3{font-size:26px}
+.pack .who{color:var(--amber);font-weight:700;font-size:14px}
+.pack ul{list-style:none;padding:0;display:grid;gap:9px;color:#cfccd6;font-size:15px}
+.pack li::before{content:"→ ";color:var(--mute)}
+.pack .price{margin-top:auto;font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding-top:16px}
+.pack.hot{border-color:rgba(255,181,71,.45)}
+.pack.hot .badge{position:absolute;top:22px;right:22px;font-size:11px;font-weight:800;letter-spacing:.14em;color:#140c00;background:var(--amber);padding:6px 10px;border-radius:999px}
+
+/* ---------- form ---------- */
+#sira .wrap{display:grid;grid-template-columns:1fr 1.25fr;gap:56px;align-items:start}
+@media(max-width:980px){#sira .wrap{grid-template-columns:1fr}}
+.sticky{position:sticky;top:110px}
+.perks{margin-top:30px;display:grid;gap:12px}
+.perks div{padding:16px 18px;border-radius:18px;display:flex;gap:14px;align-items:center;font-size:15px;color:#d6d2dd}
+.perks b{font-family:var(--display);color:var(--amber);font-size:13px;min-width:26px}
+form{padding:clamp(22px,3vw,40px);display:grid;gap:26px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:560px){.row{grid-template-columns:1fr}}
+fieldset{border:0;padding:0;display:grid;gap:10px;min-width:0}
+legend,.lbl{font-size:13px;font-weight:700;color:#e8e5ee;margin-bottom:10px;padding:0}
+legend small,.lbl small{color:var(--mute);font-weight:500}
+input[type=text],input[type=email],textarea,select{
+  width:100%;font:500 16px var(--body);color:var(--ink);background:rgba(0,0,0,.28);
+  border:1px solid var(--line);border-radius:14px;padding:14px 16px;outline:none;transition:.2s}
+textarea{min-height:90px;resize:vertical}
+input:focus-visible,textarea:focus-visible{border-color:var(--amber);box-shadow:0 0 0 4px rgba(255,181,71,.15)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative;cursor:pointer}
+.chips input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.chips span{display:inline-flex;align-items:center;gap:8px;padding:10px 15px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);font-size:14px;font-weight:500;transition:.18s;user-select:none}
+.chips label:hover span{background:rgba(255,255,255,.09)}
+.chips input:checked+span{background:linear-gradient(180deg,rgba(255,209,135,.28),rgba(255,181,71,.14));border-color:var(--amber);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.chips input:focus-visible+span{outline:2px solid var(--amber);outline-offset:2px}
+.sw{width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.range{display:flex;align-items:center;gap:16px}
+.range output{font-family:var(--display);font-size:22px;min-width:120px;text-align:right;color:var(--amber)}
+input[type=range]{flex:1;accent-color:var(--amber);height:28px}
+.consent{display:flex;gap:12px;align-items:flex-start;font-size:13px;color:var(--mute);line-height:1.5}
+.consent input{margin-top:3px;accent-color:var(--amber);width:18px;height:18px;flex:none}
+.hp{position:absolute;left:-9999px}
+.submit{justify-content:center;font-size:16px;padding:18px}
+.err{color:#ff8f7a;font-size:14px;min-height:1em}
+.done{display:none;text-align:center;padding:50px 30px}
+.done.on{display:block}
+.done .big{font-family:var(--display);font-size:clamp(40px,6vw,72px);margin:10px 0 14px}
+.done p{color:#cfccd6;line-height:1.6;max-width:440px;margin:0 auto 26px}
+
+/* ---------- faq / footer ---------- */
+.faq{display:grid;gap:12px;margin-top:40px;max-width:860px}
+details{padding:22px 26px;border-radius:20px}
+summary{cursor:pointer;font-weight:700;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:20px}
+summary::after{content:"+";font-family:var(--display);color:var(--amber);transition:.2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:#bdb9c6;line-height:1.6;margin-top:12px}
+footer{position:relative;z-index:3;padding:60px 6vw;border-top:1px solid var(--line);color:var(--mute);font-size:13px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;background:rgba(9,9,12,.6)}
+
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+#seq{position:absolute;inset:0;width:100%;height:100%}
+.gallery{display:grid;grid-template-columns:1.4fr 1fr;grid-template-rows:auto auto;gap:16px;margin-top:56px}
+.shot{position:relative;overflow:hidden;border-radius:var(--r);border:1px solid var(--line);background:radial-gradient(120% 90% at 50% 30%,#1b1a22,#0b0b0f 70%)}
+.shot img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.shot:hover img{transform:scale(1.04)}
+.shot.big{grid-row:span 2}
+.shot figcaption{position:absolute;left:16px;bottom:16px;padding:10px 14px;border-radius:14px;font-size:14px;font-weight:600}
+.shot figcaption small{display:block;color:var(--mute);font-weight:500;font-size:12px}
+@media(max-width:900px){.gallery{grid-template-columns:1fr}.shot.big{grid-row:auto}}
+.full{position:relative;z-index:3;max-width:none;padding:0;margin:40px 0}
+.full img{display:block;width:100%;max-height:92vh;object-fit:cover;object-position:50% 40%}
+.full .cap{position:absolute;left:6vw;bottom:8vh;max-width:520px;padding:26px 28px}
+.full .cap h3{font-size:clamp(24px,3vw,40px);margin-bottom:8px}
+.full .cap p{color:#cfccd6;line-height:1.5}
+@media(max-width:720px){.full img{max-height:none;aspect-ratio:4/3}.full .cap{position:relative;left:auto;bottom:auto;margin:-40px 16px 0;max-width:none}}
+.preview{position:relative;border-radius:20px;overflow:hidden;background:radial-gradient(120% 90% at 50% 30%,#1b1a22,#0b0b0f 70%);border:1px solid var(--line);aspect-ratio:16/10}
+.preview img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .5s}
+.loadbar{position:absolute;left:50%;bottom:9vh;transform:translateX(-50%);width:160px;height:2px;background:rgba(255,255,255,.1);border-radius:2px;overflow:hidden;transition:opacity .6s}
+.loadbar i{display:block;height:100%;width:0;background:var(--amber);transition:width .2s}
+/* mobile hero */
+@media(max-width:720px){
+  #hero{height:440vh}
+  .phase.p1{top:11vh}
+  h1{font-size:clamp(44px,13vw,64px)}
+  .lead{font-size:15px}
+  .phase.p3{bottom:8vh}
+  .tag{font-size:11px;padding:6px 10px}
+  .tag b{font-size:9px}
+  #tags{display:none}
+  nav{padding:6px 6px 6px 16px}
+  section{padding:84px 5vw}
+  .card{min-height:200px;padding:24px}
+  .c1{min-height:260px}
+  .stagger{transform:scale(.8);transform-origin:top right}
+  form{gap:20px}
+}
+</style>
+</head>
+<body>
+<!-- liquid-glass displacement used by .liquid in Chromium -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="liquid" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.012 0.018" numOctaves="2" seed="7" result="n"/>
+    <feGaussianBlur in="n" stdDeviation="2.5" result="nb"/>
+    <feDisplacementMap in="SourceGraphic" in2="nb" scale="38" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+
+<div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="grain" aria-hidden="true"></div>
+
+<nav class="glass liquid" aria-label="Ana menü">
+  <a class="logo" href="#top">İK<b>İ</b>Z</a>
+  <a class="l" href="#ozellikler">Özellikler</a>
+  <a class="l" href="#yakindan">Yakından</a>
+  <a class="l" href="#paketler">Paketler</a>
+  <a class="btn" href="#sira">Sıraya gir</a>
+</nav>
+
+<div id="top"></div>
+<section id="hero" aria-label="Tanıtım">
+  <div class="stage">
+    <canvas id="seq" aria-label="İKİZ split klavye, katmanlarına ayrılan ürün görseli" role="img"></canvas>
+    <div class="phase p1">
+      <span class="eyebrow glass">İlk üretim için ön talep açık</span>
+      <h1>İki yarı.<br><em>Tek ritim.</em></h1>
+      <p class="lead">İKİZ; 70 tuşlu, kolonlu dizilimli ergonomik split klavye. Türkçe Q ve F için baştan ayarlandı. Omuz genişliğinde, bilekler düz.</p>
+    </div>
+    <div class="phase p2">
+      <div class="kicker">Parça parça</div>
+      <h2>Altı katman.<br><em>Tek bütün.</em></h2>
+      <p class="lead">Kasa, devre kartı, plaka, switch ve tuş takımı. Her katman ayrı tasarlandı, birlikte ayarlandı, tek tek test edilecek.</p>
+    </div>
+    <div class="phase p3">
+      <h2>Omuzlarını <em>aç.</em></h2>
+      <p class="lead">İki yarıyı istediğin genişlikte koy. Her yarı tek başına da çalışır.</p>
+    </div>
+    <div id="tags"></div>
+    <div class="lensbox" id="lensbox" hidden>
+      <div class="goop-orb" id="orb" role="group" tabindex="0" aria-label="Cam mercek: sürükleyerek esnet"><canvas></canvas></div>
+      <div class="lenshint">camı çek, esnesin</div>
+    </div>
+    <div class="loadbar" id="loadbar"><i></i></div>
+    <div class="scrollhint" id="scrollhint">Kaydır, parçalansın<span></span></div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div>
+  <span>70 tuş</span><span>Kolonlu dizilim</span><span>Başparmak kümesi</span><span>QMK + VIA</span><span>Türkçe Q &amp; F</span><span>Türkiye'de montaj</span><span>2 yıl garanti</span>
+  <span>70 tuş</span><span>Kolonlu dizilim</span><span>Başparmak kümesi</span><span>QMK + VIA</span><span>Türkçe Q &amp; F</span><span>Türkiye'de montaj</span><span>2 yıl garanti</span>
+</div></div>
+
+<main>
+  <section id="ozellikler">
+    <div class="reveal">
+      <div class="kicker">Neden İKİZ</div>
+      <h2 class="big">Klavye sana uysun,<br><em>tersi değil.</em></h2>
+      <p class="lead" style="margin:0">Standart klavye, 1870'lerin daktilo mekaniğinden kalma kaydırmalı sıralarla geliyor. Parmakların ise düz sütunlarda hareket ediyor.</p>
+    </div>
+    <div class="bento">
+      <article class="card glass c1 reveal">
+        <div class="stagger" aria-hidden="true">
+          <div style="margin-top:22px"><i></i><i></i><i></i></div><div style="margin-top:8px"><i></i><i></i><i></i></div>
+          <div><i></i><i></i><i></i></div><div style="margin-top:6px"><i></i><i></i><i></i></div><div style="margin-top:14px"><i></i><i></i><i></i></div>
+        </div>
+        <span class="n">01</span>
+        <h3>Kolonlu dizilim</h3>
+        <p>Tuşlar yatay kaydırmasız, dikey sütunlarda. Her sütun o parmağın boyuna göre kaydırılmış. Parmak yana kaymaz, sadece uzanır.</p>
+      </article>
+      <article class="card glass c2 reveal"><span class="n">02</span><span class="art">✋</span>
+        <h3>Başparmak kümesi</h3><p>Boşluk, Enter ve Silme en güçlü parmağına taşındı. Serçe parmağın nihayet dinlenir.</p></article>
+      <article class="card glass c3 reveal"><span class="n">03</span><span class="art">Ğ</span>
+        <h3>Türkçe hazır</h3><p>Q ve F düzenleri kutudan hazır çıkar. ğ, ş, ı, ö yerli yerinde.</p></article>
+      <article class="card glass c4 reveal"><span class="n">04</span><span class="art">⌘</span>
+        <h3>QMK + VIA</h3><p>Her tuşu tarayıcıdan yeniden ata. Derleme yok, sürücü yok, abonelik yok.</p></article>
+      <article class="card glass c5 reveal"><span class="n">05</span><span class="art">↔</span>
+        <h3>Tam ayrık</h3><p>Yarılar arası tek kablo. İstersen tek yarıyı makro pedi gibi kullan.</p></article>
+      <article class="card glass c6 reveal"><span class="n">06</span>
+        <h3>Türkiye'de monte, Türkiye'de destek</h3><p>Her klavye burada monte edilip tek tek test edilecek. Garanti, servis ve yedek parça yurt dışına kargo beklemeden.</p></article>
+    </div>
+  </section>
+
+  <section id="yakindan">
+    <div class="reveal">
+      <div class="kicker">Yakından</div>
+      <h2 class="big">Her detay <em>elinin altında.</em></h2>
+    </div>
+    <div class="gallery">
+      <figure class="shot big reveal"><img src="img/macro.webp" alt="Başparmak kümesinin yakın çekimi" loading="lazy"><figcaption class="glass">Başparmak kümesi<small>Açılı 1.5u tuşlar, doğal başparmak yayına göre</small></figcaption></figure>
+      <figure class="shot reveal"><img src="img/top.webp" alt="İki yarının üstten görünümü" loading="lazy"><figcaption class="glass">Kolonlu dizilim<small>35 tuş / yarı</small></figcaption></figure>
+      <figure class="shot reveal"><img src="img/exploded.webp" alt="Katmanlarına ayrılmış klavye" loading="lazy"><figcaption class="glass">Altı katman<small>Kasa → tuş takımı</small></figcaption></figure>
+    </div>
+  </section>
+
+  <figure class="full reveal">
+    <img src="img/hero.webp" alt="Masada duran İKİZ split klavye" loading="lazy">
+    <figcaption class="cap glass"><h3>Masanda böyle durur.</h3><p>Omuz genişliğinde iki yarı. Arada kahven, defterin, ya da hiçbir şey.</p></figcaption>
+  </figure>
+
+  <section id="paketler">
+    <div class="reveal">
+      <div class="kicker">Paketler</div>
+      <h2 class="big">Nasıl istersen.</h2>
+      <p class="lead" style="margin:0">Fiyatı henüz koymadık; formdaki cevapların belirleyecek. En çok talep gören paket ilk üretimde yer alacak.</p>
+    </div>
+    <div class="packs">
+      <article class="pack glass reveal">
+        <div class="who">Lehim sevenlere</div><h3>Kit</h3>
+        <ul><li>Kart, kontrolcü, kasa ve tüm parçalar</li><li>Adım adım Türkçe montaj rehberi</li><li>Lehimi sen yaparsın</li></ul>
+        <a class="btn ghost" href="#sira" data-pack="kit">Bunu istiyorum</a>
+        <div class="price">Fiyat: talebe göre belirlenecek</div>
+      </article>
+      <article class="pack glass hot reveal">
+        <span class="badge">EN KOLAY</span>
+        <div class="who">Kutudan çıkar, yaz</div><h3>Hazır</h3>
+        <ul><li>Monteli ve tek tek test edilmiş</li><li>Switch ve tuş takımı takılı</li><li>Türkçe Q / F yüklü</li></ul>
+        <a class="btn" href="#sira" data-pack="hazir">Bunu istiyorum</a>
+        <div class="price">Fiyat: talebe göre belirlenecek</div>
+      </article>
+      <article class="pack glass reveal">
+        <div class="who">Kendi switch'in, kendi tuşun</div><h3>İskelet</h3>
+        <ul><li>Monteli kart ve kasa</li><li>Switch ve tuş takımı sende</li><li>Yazılım yüklü</li></ul>
+        <a class="btn ghost" href="#sira" data-pack="iskelet">Bunu istiyorum</a>
+        <div class="price">Fiyat: talebe göre belirlenecek</div>
+      </article>
+    </div>
+  </section>
+
+  <section id="sira">
+    <div class="wrap">
+      <div class="sticky reveal">
+        <div class="kicker">Ön talep</div>
+        <h2 class="big">Sıraya<br><em>gir.</em></h2>
+        <p class="lead" style="margin:0">İlk üretim sınırlı olacak. Sıra, kayıt sırasına göre. Ödeme yok, taahhüt yok; sadece ne istediğini bilmek istiyoruz.</p>
+        <div class="perks">
+          <div class="glass"><b>01</b>Fiyat ve tarih açıklanınca ilk sen öğren</div>
+          <div class="glass"><b>02</b>Cevapların hangi paketin üretileceğini belirlesin</div>
+          <div class="glass"><b>03</b>Prototip test grubuna katılma şansı</div>
+        </div>
+      </div>
+
+      <div class="glass reveal" id="formcard">
+        <form id="f" novalidate>
+          <div class="row">
+            <div><label class="lbl" for="ad">Adın</label><input id="ad" name="ad" type="text" autocomplete="name" maxlength="80"></div>
+            <div><label class="lbl" for="eposta">E-posta <small>(zorunlu)</small></label><input id="eposta" name="eposta" type="email" autocomplete="email" required maxlength="120"></div>
+          </div>
+          <div class="row">
+            <div><label class="lbl" for="sehir">Şehir</label><input id="sehir" name="sehir" type="text" autocomplete="address-level2" maxlength="60"></div>
+            <fieldset><legend>Daha önce split kullandın mı?</legend>
+              <div class="chips"><label><input type="radio" name="deneyim" value="evet"><span>Evet</span></label><label><input type="radio" name="deneyim" value="hayir"><span>Hayır, ilk olacak</span></label></div>
+            </fieldset>
+          </div>
+
+          <fieldset><legend>Paket</legend>
+            <div class="chips">
+              <label><input type="radio" name="paket" value="kit"><span>Kit (lehimlerim)</span></label>
+              <label><input type="radio" name="paket" value="hazir" checked><span>Hazır</span></label>
+              <label><input type="radio" name="paket" value="iskelet"><span>İskelet</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset><legend>Bağlantı</legend>
+            <div class="chips">
+              <label><input type="radio" name="baglanti" value="kablolu"><span>Kablolu</span></label>
+              <label><input type="radio" name="baglanti" value="kablosuz"><span>Kablosuz (Bluetooth)</span></label>
+              <label><input type="radio" name="baglanti" value="farketmez" checked><span>Fark etmez</span></label>
+            </div>
+          </fieldset>
+
+          <div class="row">
+            <fieldset><legend>Switch hissi</legend>
+              <div class="chips">
+                <label><input type="radio" name="switch" value="lineer"><span>Lineer</span></label>
+                <label><input type="radio" name="switch" value="tactile"><span>Tactile</span></label>
+                <label><input type="radio" name="switch" value="clicky"><span>Clicky</span></label>
+                <label><input type="radio" name="switch" value="bilmiyorum" checked><span>Bilmiyorum</span></label>
+              </div>
+            </fieldset>
+            <fieldset><legend>Tuş takımı</legend>
+              <div class="chips">
+                <label><input type="radio" name="keycap" value="blank"><span>Yazısız</span></label>
+                <label><input type="radio" name="keycap" value="tr-q" checked><span>Türkçe Q baskılı</span></label>
+                <label><input type="radio" name="keycap" value="tr-f"><span>Türkçe F baskılı</span></label>
+              </div>
+            </fieldset>
+          </div>
+
+          <fieldset><legend>Kasa rengi</legend>
+            <div class="preview"><img id="renkimg" src="img/renk_grafit.webp" alt="Seçilen kasa rengiyle İKİZ" loading="lazy"></div>
+            <div class="chips" id="colors">
+              <label><input type="radio" name="renk" value="grafit" checked><span><i class="sw" style="background:#2a2a31"></i>Grafit</span></label>
+              <label><input type="radio" name="renk" value="kum"><span><i class="sw" style="background:#d9cbb0"></i>Kum</span></label>
+              <label><input type="radio" name="renk" value="turuncu"><span><i class="sw" style="background:#ff7a2f"></i>Turuncu</span></label>
+              <label><input type="radio" name="renk" value="seffaf"><span><i class="sw" style="background:linear-gradient(135deg,#cfe3f0,#7d93a5)"></i>Şeffaf duman</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset><legend>Bu klavyeye en fazla ne öderdin? <small>(dürüst ol, fiyatı bu belirleyecek)</small></legend>
+            <div class="range"><input type="range" id="fiyat" name="fiyat" min="1500" max="12000" step="250" value="4500" aria-describedby="fiyatout"><output id="fiyatout" for="fiyat">4.500 ₺</output></div>
+          </fieldset>
+
+          <fieldset><legend>Ne için kullanacaksın? <small>(birden fazla)</small></legend>
+            <div class="chips">
+              <label><input type="checkbox" name="kullanim" value="yazilim"><span>Yazılım</span></label>
+              <label><input type="checkbox" name="kullanim" value="yazi"><span>Yazı / çeviri</span></label>
+              <label><input type="checkbox" name="kullanim" value="oyun"><span>Oyun</span></label>
+              <label><input type="checkbox" name="kullanim" value="agri"><span>Bilek / omuz ağrısı</span></label>
+              <label><input type="checkbox" name="kullanim" value="tasarim"><span>Tasarım</span></label>
+            </div>
+          </fieldset>
+
+          <div><label class="lbl" for="not">Eklemek istediğin? <small>(isteğe bağlı)</small></label><textarea id="not" name="not" maxlength="1000" placeholder="Hayalindeki özellik, endişen, sorun…"></textarea></div>
+          <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+          <label class="consent"><input type="checkbox" name="kvkk" required><span>E-postamın yalnızca İKİZ ön talebi ve lansman haberleri için kullanılmasını kabul ediyorum. İstediğim an çıkabilirim.</span></label>
+          <div class="err" id="err" role="alert"></div>
+          <button class="btn submit" type="submit">Sırama kaydet →</button>
+        </form>
+        <div class="done" id="done" aria-live="polite">
+          <div class="kicker">Kaydın alındı</div>
+          <div class="big">Sıradasın. <em>✦</em></div>
+          <p>Fiyat ve tarih belli olunca ilk e-posta sana gelecek. Bir arkadaşını da ekle: talep ne kadar çoksa ilk üretim o kadar büyük olur.</p>
+          <button class="btn" id="share" type="button">Linki paylaş</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sss">
+    <div class="kicker reveal">SSS</div>
+    <h2 class="big reveal">Merak edilenler</h2>
+    <div class="faq">
+      <details class="glass reveal"><summary>Ne zaman çıkıyor?</summary><p>Prototipler şu an montaj ve test aşamasında. Talep toplandıkça ilk üretimin tarihini ve fiyatını önce bu listeye duyuracağız.</p></details>
+      <details class="glass reveal"><summary>Şimdi para ödüyor muyum?</summary><p>Hayır. Bu bir ön talep listesi: ödeme yok, taahhüt yok. Fiyat açıklandığında almak isteyip istemediğine sen karar verirsin.</p></details>
+      <details class="glass reveal"><summary>Split klavyeye alışmak zor mu?</summary><p>İlk günlerde yavaşlarsın, bu normal. Çoğu kullanıcı birkaç hafta içinde eski hızına döner. Kutuyla birlikte Türkçe bir alışma planı da gelecek.</p></details>
+      <details class="glass reveal"><summary>Garanti ve servis?</summary><p>Türkiye'de satılan her ürün gibi 2 yıl garantili olacak. Montaj ve servis burada; arızada yurt dışına göndermen gerekmeyecek.</p></details>
+      <details class="glass reveal"><summary>E-postamı ne için kullanacaksınız?</summary><p>Sadece İKİZ ön talebi ve lansman haberleri için. Üçüncü kişilerle paylaşmıyoruz; her e-postada tek tıkla çıkış var.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>© 2026 İKİZ · Türkiye</span>
+  <span>Tuş düzeni, MIT lisanslı açık kaynak <a href="https://github.com/mattdibi/redox-keyboard" rel="noopener">Redox</a> projesinden uyarlanmıştır.</span>
+</footer>
+
+<script>
+// ponytail: no backend yet. Paste a Formspree / Google Apps Script / own API URL here and every
+// submission is POSTed as JSON. Left empty, submissions stay in this browser's localStorage (demo only).
+const ENDPOINT = '';
+
+if (/Chrome|Chromium|Edg\//.test(navigator.userAgent) && !/Firefox/.test(navigator.userAgent)) document.documentElement.classList.add('chromium');
+
+const f = document.getElementById('f'), err = document.getElementById('err');
+const out = document.getElementById('fiyatout'), rng = document.getElementById('fiyat');
+const fmt = v => Number(v).toLocaleString('tr-TR') + ' ₺' + (v == rng.max ? '+' : '');
+rng.oninput = () => out.textContent = fmt(rng.value);
+document.querySelectorAll('[data-pack]').forEach(a => a.addEventListener('click', () => { f.querySelector(`input[name=paket][value=${a.dataset.pack}]`).checked = true; }));
+const renkimg = document.getElementById('renkimg');
+document.querySelectorAll('input[name=renk]').forEach(r => r.addEventListener('change', () => {
+  const im = new Image(); im.src = `img/renk_${r.value}.webp`; renkimg.style.opacity = .2; im.onload = () => { renkimg.src = im.src; renkimg.style.opacity = 1; };
+}));
+
+f.addEventListener('submit', async e => {
+  e.preventDefault(); err.textContent = '';
+  const d = new FormData(f);
+  if (d.get('website')) return;                       // bot honeypot
+  const email = String(d.get('eposta') || '').trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { err.textContent = 'Geçerli bir e-posta yaz.'; f.eposta.focus(); return; }
+  if (!d.get('kvkk')) { err.textContent = 'Devam etmek için onay kutusunu işaretle.'; return; }
+  const data = Object.fromEntries([...new Set(d.keys())].filter(k => k !== 'website').map(k => [k, k === 'kullanim' ? d.getAll(k) : d.get(k)]));
+  data.eposta = email; data.zaman = new Date().toISOString(); data.kaynak = location.href;
+  const btn = f.querySelector('button[type=submit]'); btn.disabled = true; btn.textContent = 'Kaydediliyor…';
+  try {
+    if (ENDPOINT) {
+      const r = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
+      if (!r.ok) throw new Error(r.status);
+    } else {
+      const all = JSON.parse(localStorage.getItem('ikiz-talepler') || '[]'); all.push(data);
+      localStorage.setItem('ikiz-talepler', JSON.stringify(all));
+    }
+    f.style.display = 'none'; document.getElementById('done').classList.add('on');
+  } catch (x) {
+    err.textContent = 'Kaydedemedik, bağlantını kontrol edip tekrar dener misin?';
+    btn.disabled = false; btn.textContent = 'Sırama kaydet →';
+  }
+});
+document.getElementById('share').onclick = async () => {
+  const u = location.href.split('#')[0];
+  if (navigator.share) navigator.share({ title: 'İKİZ split klavye', text: 'Türkçe için yapılmış split klavye, ön talep açık:', url: u }).catch(() => {});
+  else { await navigator.clipboard.writeText(u); document.getElementById('share').textContent = 'Link kopyalandı ✓'; }
+};
+const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), { threshold: .12 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+
+<script type="module">
+// ---------- scroll-scrubbed render sequence (Blender/Cycles frames) ----------
+const N = 80, frames = [], cv = document.getElementById('seq'), cx = cv.getContext('2d');
+const hero = document.getElementById('hero'), phases = [...document.querySelectorAll('.phase')], hint = document.getElementById('scrollhint');
+const bar = document.getElementById('loadbar'), tagsEl = document.getElementById('tags');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), ss = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); }, lerp = (a, b, t) => a + (b - a) * t;
+let labels = null, loaded = 0;
+fetch('img/seq/labels.json').then(r => r.json()).then(j => labels = j).catch(() => {});
+const TAGS = [['Kasa', 'sağlam, ağır gövde'], ['Devre kartı', '35 tuş / yarı'], ['Kontrolcü', 'USB-C · QMK / VIA'], ['Plaka', 'switch\'leri sabitler'], ['Switch', 'MX uyumlu'], ['Tuş takımı', 'Türkçe Q / F']];
+const tags = TAGS.map(([t, s], i) => { const el = document.createElement('div'); el.className = 'tag glass'; el.innerHTML = `<b>0${i + 1}</b>${t} <small>${s}</small>`; tagsEl.append(el); return el; });
+
+const load = i => new Promise(r => { const im = new Image(); im.decoding = 'async';
+  im.onload = () => { frames[i] = im; bar.firstChild.style.width = (++loaded / N * 100) + '%'; if (loaded === N) bar.style.opacity = 0; dirty = true; r(); };
+  im.onerror = r; im.src = `img/seq/${String(i).padStart(3, '0')}.webp`; });
+// coarse-to-fine so scrubbing works before everything arrives
+const order = []; for (const st of [20, 10, 5, 2, 1]) for (let i = 0; i < N; i += st) if (!order.includes(i)) order.push(i);
+load(0).then(async () => { const q = order.slice(1); await Promise.all(Array.from({ length: 6 }, async () => { while (q.length) await load(q.shift()); })); });
+const nearest = i => { for (let d = 0; d < N; d++) { if (frames[i - d]) return i - d; if (frames[i + d]) return i + d; } return -1; };
+
+let W = 0, H = 0, P = 0, Pt = 0, dirty = true, last = '';
+function resize() { const dpr = Math.min(devicePixelRatio, 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0); dirty = true; }
+addEventListener('resize', resize); resize();
+const read = () => { const r = hero.getBoundingClientRect(); Pt = clamp(-r.top / (r.height - innerHeight)); };
+addEventListener('scroll', read, { passive: true }); read();
+
+function tick(now) {
+  P = reduced ? Pt : lerp(P, Pt, .18);
+  const t = clamp((P - .06) / .84), e = ss(0, .5, t), s = ss(.55, 1, t), fi = Math.round(t * (N - 1)), mob = W < 720;
+  const k = nearest(fi), key = k + '|' + W + '|' + H;
+  if (k >= 0 && (key !== last || dirty)) {
+    const im = frames[k], iw = im.naturalWidth, ih = im.naturalHeight;
+    const sc = mob ? W / iw * lerp(lerp(1.25, 1.55, e), 1.2, s) : Math.min(W / iw, H / ih) * lerp(.82, 1.05, e);
+    const dw = iw * sc, dh = ih * sc;
+    const dx = (W - dw) / 2 + (mob ? 0 : -W * .24 * e * (1 - s));
+    const dy = (H - dh) / 2 + H * (mob ? .24 : .27) * (1 - e) + (mob ? -H * .1 * e : 0);
+    cx.clearRect(0, 0, W, H); cx.drawImage(im, dx, dy, dw, dh); last = key; dirty = false;
+    let prevY = 1e9;
+    tags.forEach((el, i) => {
+      const L = labels?.[k]?.[i]; if (!L) return;
+      let x = dx + L[0] * dw + 28, y = prevY = Math.min(dy + L[1] * dh, prevY - (mob ? 30 : 44));
+      if (mob) x = Math.min(x, W - el.offsetWidth - 8);
+      el.style.transform = `translate(${x}px, calc(${y}px - 50%))`;
+    });
+  }
+  phases[0].style.opacity = 1 - ss(.03, .12, P); phases[0].style.transform = `translateY(${-P * 300}px)`;
+  phases[1].style.opacity = ss(.2, .3, P) * (1 - ss(.5, .56, P));
+  phases[2].style.opacity = ss(.74, .84, P);
+  hint.style.opacity = 1 - ss(0, .05, P);
+  const lv = ss(.2, .28, P) * (1 - ss(.5, .56, P));
+  tags.forEach((el, i) => el.style.opacity = lv * ss(.18 + i * .02, .26 + i * .02, P));
+  lensTick?.(now / 1000, P);
+  requestAnimationFrame(tick);
+}
+let lensTick = null;
+requestAnimationFrame(tick);
+
+// ---------- Glassen lens (desktop only): elastic glass orb refracting a Ğ ----------
+(async () => {
+  if (innerWidth < 720 || !document.createElement('canvas').getContext('webgl2')) return;
+  try {
+    const { createGlass } = await import('https://cdn.jsdelivr.net/npm/glassen@0.2.0/dist/index.js');
+    const box = document.getElementById('lensbox'), orb = document.getElementById('orb'); box.hidden = false;
+    const src = Object.assign(document.createElement('canvas'), { width: 512, height: 512 }), g = src.getContext('2d');
+    let version = 0, notify = () => {}, hover = false, lx = 0, ly = 0;
+    box.addEventListener('pointerenter', () => hover = true); box.addEventListener('pointerleave', () => hover = false);
+    await createGlass(orb.querySelector('canvas'), { appearance: 'dark', refraction: 1, dispersion: 1, shadow: 0,
+      source: { sample: () => ({ image: src, version }), subscribe: n => (notify = n, () => notify = () => {}) } });
+    lensTick = (t, P) => {
+      const size = box.offsetWidth;
+      if (!hover) { lx = innerWidth * (.86 + (reduced ? 0 : .03 * Math.sin(t * .4))); ly = innerHeight * (.3 + (reduced ? 0 : .04 * Math.sin(t * .55 + 1))); }
+      box.style.transform = `translate(${lx - size / 2}px, ${ly - size / 2}px)`; box.style.opacity = 1 - ss(.06, .12, P);
+      if (P > .15) return;
+      g.clearRect(0, 0, 512, 512);
+      g.save(); g.translate(256 + Math.sin(t * .9) * 26, 262 + Math.cos(t * .7) * 18); g.rotate(Math.sin(t * .5) * .12);
+      const gr = g.createLinearGradient(-150, -150, 150, 150); gr.addColorStop(0, '#ffd187'); gr.addColorStop(.5, '#ffb547'); gr.addColorStop(1, '#ff6b4a');
+      g.fillStyle = gr; g.font = '800 300px Unbounded, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('Ğ', 0, 20); g.restore();
+      version++; notify();
+    };
+  } catch (x) { console.warn('glass lens disabled:', x); document.getElementById('lensbox').hidden = true; }
+})();
+</script>
+
+</body>
+</html>
