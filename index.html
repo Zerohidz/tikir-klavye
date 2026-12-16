@@ -9,12 +9,12 @@
 <meta name="theme-color" content="#09090c">
 <meta property="og:title" content="İKİZ: İki yarı. Tek ritim.">
 <meta property="og:description" content="Türkçe için yapılmış split klavye. Ön talep açık.">
-<meta property="og:image" content="img/hero.webp">
+<meta property="og:image" content="img/hero_grafit.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glassen@0.2.0/dist/style.css">
-<link rel="preload" as="image" href="img/seq/000.webp">
+<link rel="preload" as="image" href="img/hero_grafit.webp">
 <style>
 :root{
   --bg:#09090c; --ink:#f3f1ec; --mute:#9b98a3; --line:rgba(255,255,255,.12);
@@ -71,34 +71,47 @@ nav a.l:hover{color:var(--ink);background:rgba(255,255,255,.06)}
 .btn.ghost{color:var(--ink);background:rgba(255,255,255,.06);box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
 @media(max-width:720px){nav a.l{display:none}}
 
-/* ---------- hero (scroll-driven explode) ---------- */
-#hero{position:relative;height:520vh;z-index:2;padding:0;max-width:none}
-.stage{position:sticky;top:0;height:100vh;overflow:hidden;pointer-events:none}
-.phase{position:absolute;left:0;right:0;padding:0 6vw;opacity:0;transition:none;will-change:opacity,transform}
-.phase.p1{top:13vh;text-align:center}
-.phase.p2{top:16vh;left:auto;max-width:400px;right:0}
-.phase.p3{bottom:12vh;text-align:center}
+/* ---------- hero: still render, idle drift, finish chips ---------- */
+#hero{position:relative;height:100svh;min-height:560px;overflow:hidden;padding:0;max-width:none}
+.pics{position:absolute;inset:26vh 0 0;overflow:hidden}
+.pics img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 58%;opacity:0;transition:opacity .9s ease;animation:kb 26s ease-in-out infinite alternate}
+.pics img.on{opacity:1}
+@keyframes kb{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.09) translate(-1.5%,-1%)}}
+.pics::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,var(--bg),rgba(9,9,12,0) 30%,transparent 70%,rgba(9,9,12,.9)),
+  linear-gradient(105deg,transparent 40%,rgba(255,230,190,.07) 50%,transparent 60%) 0 0/300% 100%;animation:sweep 9s ease-in-out infinite}
+@keyframes sweep{from{background-position:0 0,120% 0}to{background-position:0 0,-120% 0}}
+.copy{position:absolute;top:11vh;left:0;right:0;text-align:center;padding:0 6vw}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);padding:8px 14px;border-radius:999px}
 .eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 12px var(--mint);animation:pulse 1.6s infinite}
 @keyframes pulse{50%{opacity:.3}}
 h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.02em;line-height:.95}
-h1{font-size:clamp(48px,8.4vw,128px);margin:22px 0 14px;
+h1{font-size:clamp(44px,6.4vw,96px);margin:20px 0 12px;
   background:linear-gradient(180deg,#fff 30%,#a9a4b6);-webkit-background-clip:text;background-clip:text;color:transparent}
 h1 em,h2 em{font-style:normal;background:linear-gradient(90deg,var(--amber),var(--coral));-webkit-background-clip:text;background-clip:text;color:transparent}
 .lead{font-size:clamp(16px,1.6vw,20px);color:#cfccd6;line-height:1.5;max-width:620px;margin:0 auto}
-.phase h2{font-size:clamp(34px,3.8vw,56px);margin-bottom:14px}
-.phase.p2 .lead{margin:0}
-.scrollhint{position:absolute;bottom:2vh;left:50%;transform:translateX(-50%);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:10px}
-.scrollhint span{width:1px;height:46px;background:linear-gradient(var(--ink),transparent);animation:sh 1.8s infinite}
-@keyframes sh{from{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}to{transform:scaleY(0);transform-origin:bottom}}
-.tag{position:absolute;left:0;top:0;font-size:13px;font-weight:700;white-space:nowrap;padding:8px 14px 8px 12px;border-radius:999px;display:flex;gap:10px;align-items:center;opacity:0;will-change:transform,opacity}
-.tag::after{content:"";position:absolute;left:-34px;top:50%;width:30px;height:1px;background:linear-gradient(270deg,rgba(255,255,255,.6),transparent)}
-.tag small{font-weight:500;color:var(--mute)}
-.tag b{font-family:var(--display);font-size:11px;color:var(--amber)}
+.finish{position:absolute;left:50%;bottom:5vh;transform:translateX(-50%);display:flex;gap:6px;padding:6px;border-radius:999px;max-width:calc(100vw - 24px);overflow-x:auto;scrollbar-width:none}
+.finish button{display:flex;align-items:center;gap:8px;font:600 14px var(--body);color:var(--mute);background:none;border:0;padding:10px 14px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:.2s}
+.finish button[aria-pressed=true]{color:var(--ink);background:rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+.finish button:focus-visible{outline:2px solid var(--amber)}
 .lensbox .goop-orb>canvas{-webkit-mask:radial-gradient(closest-side,#000 38%,transparent 49%);mask:radial-gradient(closest-side,#000 38%,transparent 49%)}
-.lensbox{position:absolute;width:210px;pointer-events:auto;left:0;top:0;will-change:transform}
-.lenshint{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:6px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);white-space:nowrap}
-@media(max-width:720px){.lensbox{width:140px}.tag small{display:none}.phase.p2{top:auto;bottom:10vh;max-width:none;text-align:center}}
+.lensbox{position:absolute;width:170px;right:5vw;top:12vh;z-index:2}
+.lenshint{text-align:center;margin-top:-18px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+@media(max-width:720px){.copy{top:12vh}.pics{inset:auto 0 12vh;aspect-ratio:4/3}.finish button{padding:9px 11px;font-size:13px}}
+
+/* ---------- explode player ---------- */
+.player{position:relative;margin-top:48px;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);aspect-ratio:16/10;background:#0c0c0e}
+.player video,.player img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.player video{opacity:0;transition:opacity .25s}
+.player video.on{opacity:1}
+.play{position:absolute;left:24px;bottom:24px;z-index:3}
+.tag{position:absolute;font-size:13px;font-weight:700;white-space:nowrap;padding:7px 13px 7px 11px;border-radius:999px;display:flex;gap:9px;align-items:center;
+  opacity:0;transform:translate(-8px,-50%);transition:opacity .4s,transform .4s;z-index:2}
+.tag.on{opacity:1;transform:translate(0,-50%)}
+.tag::before{content:"";position:absolute;left:-30px;top:50%;width:26px;height:1px;background:linear-gradient(270deg,rgba(255,255,255,.7),transparent)}
+.tag small{font-weight:500;color:var(--mute)}
+.tag b{font-family:var(--display);font-size:10px;color:var(--amber)}
+@media(max-width:720px){.tag{font-size:10px;padding:4px 8px;left:auto!important;right:8px}.tag::before{display:none}.tag small{display:none}.tag b{display:none}.play{left:10px;bottom:10px;padding:9px 14px;font-size:13px}}
 
 /* ---------- content ---------- */
 main{position:relative;z-index:3}
@@ -186,7 +199,6 @@ footer{position:relative;z-index:3;padding:60px 6vw;border-top:1px solid var(--l
 .reveal.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 
-#seq{position:absolute;inset:0;width:100%;height:100%}
 .gallery{display:grid;grid-template-columns:1.4fr 1fr;grid-template-rows:auto auto;gap:16px;margin-top:56px}
 .shot{position:relative;overflow:hidden;border-radius:var(--r);border:1px solid var(--line);background:radial-gradient(120% 90% at 50% 30%,#1b1a22,#0b0b0f 70%)}
 .shot img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
@@ -202,23 +214,16 @@ footer{position:relative;z-index:3;padding:60px 6vw;border-top:1px solid var(--l
 .full .cap p{color:#cfccd6;line-height:1.5}
 @media(max-width:720px){.full img{max-height:none;aspect-ratio:4/3}.full .cap{position:relative;left:auto;bottom:auto;margin:-40px 16px 0;max-width:none}}
 .preview{position:relative;border-radius:20px;overflow:hidden;background:radial-gradient(120% 90% at 50% 30%,#1b1a22,#0b0b0f 70%);border:1px solid var(--line);aspect-ratio:16/10}
-.preview img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .5s}
-.loadbar{position:absolute;left:50%;bottom:9vh;transform:translateX(-50%);width:160px;height:2px;background:rgba(255,255,255,.1);border-radius:2px;overflow:hidden;transition:opacity .6s}
-.loadbar i{display:block;height:100%;width:0;background:var(--amber);transition:width .2s}
+.preview img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s}
+.ergo{display:grid;grid-template-columns:1.5fr 1fr;gap:16px;margin-top:48px}
+.ergo .shot{min-height:100%}
+.ergo ul{list-style:none;padding:0;display:grid;gap:12px}
+.ergo li{padding:20px 22px;border-radius:20px}
+.ergo li b{display:block;font-family:var(--display);font-size:16px;margin-bottom:6px}
+.ergo li span{color:#bdb9c6;font-size:14.5px;line-height:1.5}
+@media(max-width:900px){.ergo{grid-template-columns:1fr}}
 /* mobile hero */
 @media(max-width:720px){
-  #hero{height:440vh}
-  .phase.p1{top:11vh}
-  h1{font-size:clamp(44px,13vw,64px)}
-  .lead{font-size:15px}
-  .phase.p3{bottom:8vh}
-  .tag{font-size:11px;padding:6px 10px}
-  .tag b{font-size:9px}
-  #tags{display:none}
-  nav{padding:6px 6px 6px 16px}
-  section{padding:84px 5vw}
-  .card{min-height:200px;padding:24px}
-  .c1{min-height:260px}
   .stagger{transform:scale(.8);transform-origin:top right}
   form{gap:20px}
 }
@@ -240,42 +245,42 @@ footer{position:relative;z-index:3;padding:60px 6vw;border-top:1px solid var(--l
 <nav class="glass liquid" aria-label="Ana menü">
   <a class="logo" href="#top">İK<b>İ</b>Z</a>
   <a class="l" href="#ozellikler">Özellikler</a>
-  <a class="l" href="#yakindan">Yakından</a>
+  <a class="l" href="#katmanlar">Katmanlar</a>
+  <a class="l" href="#ergonomi">Ergonomi</a>
   <a class="l" href="#paketler">Paketler</a>
   <a class="btn" href="#sira">Sıraya gir</a>
 </nav>
 
 <div id="top"></div>
 <section id="hero" aria-label="Tanıtım">
-  <div class="stage">
-    <canvas id="seq" aria-label="İKİZ split klavye, katmanlarına ayrılan ürün görseli" role="img"></canvas>
-    <div class="phase p1">
-      <span class="eyebrow glass">İlk üretim için ön talep açık</span>
-      <h1>İki yarı.<br><em>Tek ritim.</em></h1>
-      <p class="lead">İKİZ; 70 tuşlu, kolonlu dizilimli ergonomik split klavye. Türkçe Q ve F için baştan ayarlandı. Omuz genişliğinde, bilekler düz.</p>
-    </div>
-    <div class="phase p2">
-      <div class="kicker">Parça parça</div>
-      <h2>Altı katman.<br><em>Tek bütün.</em></h2>
-      <p class="lead">Kasa, devre kartı, plaka, switch ve tuş takımı. Her katman ayrı tasarlandı, birlikte ayarlandı, tek tek test edilecek.</p>
-    </div>
-    <div class="phase p3">
-      <h2>Omuzlarını <em>aç.</em></h2>
-      <p class="lead">İki yarıyı istediğin genişlikte koy. Her yarı tek başına da çalışır.</p>
-    </div>
-    <div id="tags"></div>
-    <div class="lensbox" id="lensbox" hidden>
-      <div class="goop-orb" id="orb" role="group" tabindex="0" aria-label="Cam mercek: sürükleyerek esnet"><canvas></canvas></div>
-      <div class="lenshint">camı çek, esnesin</div>
-    </div>
-    <div class="loadbar" id="loadbar"><i></i></div>
-    <div class="scrollhint" id="scrollhint">Kaydır, parçalansın<span></span></div>
+  <div class="pics" id="pics">
+    <img class="on" data-k="grafit" src="img/hero_grafit.webp" alt="Grafit kasalı İKİZ split klavye, stüdyo çekimi" fetchpriority="high">
+    <img data-k="bambu" data-src="img/hero_bambu.webp" alt="Bambu kasalı İKİZ">
+    <img data-k="beyaz" data-src="img/hero_beyaz.webp" alt="Parlak beyaz kasalı İKİZ">
+    <img data-k="metal" data-src="img/hero_metal.webp" alt="Fırçalanmış metal kasalı İKİZ">
+    <img data-k="duman" data-src="img/hero_duman.webp" alt="Şeffaf duman kasalı İKİZ">
+  </div>
+  <div class="copy">
+    <span class="eyebrow glass">İlk üretim için ön talep açık</span>
+    <h1>İki yarı.<br><em>Tek ritim.</em></h1>
+    <p class="lead">70 tuşlu, kolonlu dizilimli ergonomik split klavye. Türkçe Q ve F için baştan ayarlandı.</p>
+  </div>
+  <div class="lensbox" id="lensbox" hidden>
+    <div class="goop-orb" id="orb" role="group" tabindex="0" aria-label="Cam mercek: sürükleyerek esnet"><canvas></canvas></div>
+    <div class="lenshint">camı çek, esnesin</div>
+  </div>
+  <div class="finish glass liquid" role="group" aria-label="Kasa seçeneği">
+    <button data-k="grafit" aria-pressed="true"><i class="sw" style="background:#2a2a31"></i>Grafit</button>
+    <button data-k="bambu" aria-pressed="false"><i class="sw" style="background:linear-gradient(135deg,#d8b27c,#a87a45)"></i>Bambu</button>
+    <button data-k="beyaz" aria-pressed="false"><i class="sw" style="background:#f2f0ec"></i>Beyaz</button>
+    <button data-k="metal" aria-pressed="false"><i class="sw" style="background:linear-gradient(135deg,#e5e7ea,#8d9096)"></i>Metal</button>
+    <button data-k="duman" aria-pressed="false"><i class="sw" style="background:linear-gradient(135deg,#7a7f88,#2b2e35)"></i>Duman</button>
   </div>
 </section>
 
 <div class="marquee" aria-hidden="true"><div>
-  <span>70 tuş</span><span>Kolonlu dizilim</span><span>Başparmak kümesi</span><span>QMK + VIA</span><span>Türkçe Q &amp; F</span><span>Türkiye'de montaj</span><span>2 yıl garanti</span>
-  <span>70 tuş</span><span>Kolonlu dizilim</span><span>Başparmak kümesi</span><span>QMK + VIA</span><span>Türkçe Q &amp; F</span><span>Türkiye'de montaj</span><span>2 yıl garanti</span>
+  <span>70 tuş</span><span>Kolonlu dizilim</span><span>Başparmak kümesi</span><span>QMK + VIA</span><span>Tenting ayakları</span><span>Türkçe Q &amp; F</span><span>Türkiye'de montaj</span><span>2 yıl garanti</span>
+  <span>70 tuş</span><span>Kolonlu dizilim</span><span>Başparmak kümesi</span><span>QMK + VIA</span><span>Tenting ayakları</span><span>Türkçe Q &amp; F</span><span>Türkiye'de montaj</span><span>2 yıl garanti</span>
 </div></div>
 
 <main>
@@ -308,13 +313,52 @@ footer{position:relative;z-index:3;padding:60px 6vw;border-top:1px solid var(--l
     </div>
   </section>
 
+  <section id="katmanlar">
+    <div class="reveal">
+      <div class="kicker">Katmanlar</div>
+      <h2 class="big">Altı katman.<br><em>Tek bütün.</em></h2>
+      <p class="lead" style="margin:0">Kasa, devre kartı, plaka, switch ve tuş takımı. Her katman ayrı tasarlandı, birlikte ayarlandı.</p>
+    </div>
+    <div class="player reveal" id="player">
+      <img src="img/ex_first.webp" alt="" id="poster">
+      <video id="vOpen" muted playsinline preload="none" src="img/explode.mp4" aria-label="Klavyenin katmanlarına ayrılması"></video>
+      <video id="vClose" muted playsinline preload="none" src="img/assemble.mp4" aria-label="Katmanların birleşmesi"></video>
+      <button class="btn play" id="play" type="button">Parçala ↗</button>
+    </div>
+  </section>
+
+  <section id="ergonomi">
+    <div class="reveal">
+      <div class="kicker">Ergonomi</div>
+      <h2 class="big">Bileğin düz,<br><em>omzun açık.</em></h2>
+    </div>
+    <div class="ergo">
+      <figure class="shot reveal"><img src="img/tent.webp" alt="Tenting ayaklarıyla eğilmiş iki yarı ve ceviz bilek destekleri" loading="lazy"><figcaption class="glass">Tenting + bilek desteği<small>İç kenar yükselir, avuç yana döner</small></figcaption></figure>
+      <ul>
+        <li class="glass reveal"><b>Tenting ayakları</b><span>Vidalı çelik ayaklarla iç kenarı kaldır. Bilek, el sıkışır gibi doğal açısına döner.</span></li>
+        <li class="glass reveal"><b>Ceviz bilek desteği</b><span>Masif cevizden, yağlı bitiş. Yazarken bilek havada kalmaz.</span></li>
+        <li class="glass reveal"><b>İstediğin genişlik</b><span>İki yarıyı omuz hizasına aç, istediğin açıyla çevir. Arası tamamen boş.</span></li>
+        <li class="glass reveal"><b>Örgülü TRRS + USB-C</b><span>Yarılar arası sarmal örgülü kablo, bilgisayara USB-C. Tek kablo masada.</span></li>
+      </ul>
+    </div>
+  </section>
+
   <section id="yakindan">
     <div class="reveal">
       <div class="kicker">Yakından</div>
       <h2 class="big">Her detay <em>elinin altında.</em></h2>
     </div>
     <div class="gallery">
-      <figure class="shot big reveal"><img src="img/macro.webp" alt="Başparmak kümesinin yakın çekimi" loading="lazy"><figcaption class="glass">Başparmak kümesi<small>Açılı 1.5u tuşlar, doğal başparmak yayına göre</small></figcaption></figure>
+      <figure class="shot big reveal"><img src="img/macro.webp" alt="Ana sıra tuşlarının yakın çekimi, F tuşunda kabartma" loading="lazy"><figcaption class="glass">Küresel çukur tuşlar<small>Türkçe baskı, F ve J'de kabartma</small></figcaption></figure>
+      <figure class="shot reveal"><img src="img/switch.webp" alt="Tuşları sökülmüş switch'ler" loading="lazy"><figcaption class="glass">Hot-swap switch<small>MX uyumlu, lehimsiz değiştir</small></figcaption></figure>
+      <figure class="shot reveal"><img src="img/top.webp" alt="İki yarının masadan üstten görünümü" loading="lazy"><figcaption class="glass">Kolonlu dizilim<small>35 tuş / yarı</small></figcaption></figure>
+    </div>
+  </section>
+
+  <figure class="full reveal">
+    <img src="img/life.webp" alt="Masada duran İKİZ split klavye" loading="lazy">
+    <figcaption class="cap glass"><h3>Masanda böyle durur.</h3><p>Omuz genişliğinde iki yarı. Arada kahven, defterin, ya da hiçbir şey.</p></figcaption>
+  </figure>
       <figure class="shot reveal"><img src="img/top.webp" alt="İki yarının üstten görünümü" loading="lazy"><figcaption class="glass">Kolonlu dizilim<small>35 tuş / yarı</small></figcaption></figure>
       <figure class="shot reveal"><img src="img/exploded.webp" alt="Katmanlarına ayrılmış klavye" loading="lazy"><figcaption class="glass">Altı katman<small>Kasa → tuş takımı</small></figcaption></figure>
     </div>
@@ -414,13 +458,14 @@ footer{position:relative;z-index:3;padding:60px 6vw;border-top:1px solid var(--l
             </fieldset>
           </div>
 
-          <fieldset><legend>Kasa rengi</legend>
-            <div class="preview"><img id="renkimg" src="img/renk_grafit.webp" alt="Seçilen kasa rengiyle İKİZ" loading="lazy"></div>
+          <fieldset><legend>Kasa</legend>
+            <div class="preview"><img id="renkimg" src="img/hero_grafit.webp" alt="Seçilen kasayla İKİZ" loading="lazy"></div>
             <div class="chips" id="colors">
               <label><input type="radio" name="renk" value="grafit" checked><span><i class="sw" style="background:#2a2a31"></i>Grafit</span></label>
-              <label><input type="radio" name="renk" value="kum"><span><i class="sw" style="background:#d9cbb0"></i>Kum</span></label>
-              <label><input type="radio" name="renk" value="turuncu"><span><i class="sw" style="background:#ff7a2f"></i>Turuncu</span></label>
-              <label><input type="radio" name="renk" value="seffaf"><span><i class="sw" style="background:linear-gradient(135deg,#cfe3f0,#7d93a5)"></i>Şeffaf duman</span></label>
+              <label><input type="radio" name="renk" value="bambu"><span><i class="sw" style="background:linear-gradient(135deg,#d8b27c,#a87a45)"></i>Bambu</span></label>
+              <label><input type="radio" name="renk" value="beyaz"><span><i class="sw" style="background:#f2f0ec"></i>Parlak beyaz</span></label>
+              <label><input type="radio" name="renk" value="metal"><span><i class="sw" style="background:linear-gradient(135deg,#e5e7ea,#8d9096)"></i>Metal</span></label>
+              <label><input type="radio" name="renk" value="duman"><span><i class="sw" style="background:linear-gradient(135deg,#7a7f88,#2b2e35)"></i>Şeffaf duman</span></label>
             </div>
           </fieldset>
 
@@ -462,6 +507,7 @@ footer{position:relative;z-index:3;padding:60px 6vw;border-top:1px solid var(--l
       <details class="glass reveal"><summary>Ne zaman çıkıyor?</summary><p>Prototipler şu an montaj ve test aşamasında. Talep toplandıkça ilk üretimin tarihini ve fiyatını önce bu listeye duyuracağız.</p></details>
       <details class="glass reveal"><summary>Şimdi para ödüyor muyum?</summary><p>Hayır. Bu bir ön talep listesi: ödeme yok, taahhüt yok. Fiyat açıklandığında almak isteyip istemediğine sen karar verirsin.</p></details>
       <details class="glass reveal"><summary>Split klavyeye alışmak zor mu?</summary><p>İlk günlerde yavaşlarsın, bu normal. Çoğu kullanıcı birkaç hafta içinde eski hızına döner. Kutuyla birlikte Türkçe bir alışma planı da gelecek.</p></details>
+      <details class="glass reveal"><summary>Tenting ayakları ve bilek desteği kutuda mı?</summary><p>Tenting ayakları her pakette var. Ceviz bilek desteği ve örgülü kablo seti ayrı aksesuar olacak; formda ilgini belirtirsen ilk üretime göre ayarlarız.</p></details>
       <details class="glass reveal"><summary>Garanti ve servis?</summary><p>Türkiye'de satılan her ürün gibi 2 yıl garantili olacak. Montaj ve servis burada; arızada yurt dışına göndermen gerekmeyecek.</p></details>
       <details class="glass reveal"><summary>E-postamı ne için kullanacaksınız?</summary><p>Sadece İKİZ ön talebi ve lansman haberleri için. Üçüncü kişilerle paylaşmıyoruz; her e-postada tek tıkla çıkış var.</p></details>
     </div>
@@ -487,7 +533,7 @@ rng.oninput = () => out.textContent = fmt(rng.value);
 document.querySelectorAll('[data-pack]').forEach(a => a.addEventListener('click', () => { f.querySelector(`input[name=paket][value=${a.dataset.pack}]`).checked = true; }));
 const renkimg = document.getElementById('renkimg');
 document.querySelectorAll('input[name=renk]').forEach(r => r.addEventListener('change', () => {
-  const im = new Image(); im.src = `img/renk_${r.value}.webp`; renkimg.style.opacity = .2; im.onload = () => { renkimg.src = im.src; renkimg.style.opacity = 1; };
+  const im = new Image(); im.src = `img/hero_${r.value}.webp`; renkimg.style.opacity = .2; im.onload = () => { renkimg.src = im.src; renkimg.style.opacity = 1; };
 }));
 
 f.addEventListener('submit', async e => {
@@ -524,84 +570,62 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 </script>
 
 <script type="module">
-// ---------- scroll-scrubbed render sequence (Blender/Cycles frames) ----------
-const N = 80, frames = [], cv = document.getElementById('seq'), cx = cv.getContext('2d');
-const hero = document.getElementById('hero'), phases = [...document.querySelectorAll('.phase')], hint = document.getElementById('scrollhint');
-const bar = document.getElementById('loadbar'), tagsEl = document.getElementById('tags');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), ss = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); }, lerp = (a, b, t) => a + (b - a) * t;
-let labels = null, loaded = 0;
-fetch('img/seq/labels.json').then(r => r.json()).then(j => labels = j).catch(() => {});
-const TAGS = [['Kasa', 'sağlam, ağır gövde'], ['Devre kartı', '35 tuş / yarı'], ['Kontrolcü', 'USB-C · QMK / VIA'], ['Plaka', 'switch\'leri sabitler'], ['Switch', 'MX uyumlu'], ['Tuş takımı', 'Türkçe Q / F']];
-const tags = TAGS.map(([t, s], i) => { const el = document.createElement('div'); el.className = 'tag glass'; el.innerHTML = `<b>0${i + 1}</b>${t} <small>${s}</small>`; tagsEl.append(el); return el; });
+// ---------- hero finishes: crossfade, lazy-load the others after first paint ----------
+const pics = [...document.querySelectorAll('#pics img')], btns = [...document.querySelectorAll('.finish button')];
+addEventListener('load', () => pics.forEach(p => p.dataset.src && (p.src = p.dataset.src)));
+const pick = k => { pics.forEach(p => { if (p.dataset.k === k && !p.src) p.src = p.dataset.src; p.classList.toggle('on', p.dataset.k === k); });
+  btns.forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k)); };
+btns.forEach(b => b.onclick = () => { pick(b.dataset.k); clearInterval(auto); });
+let i = 0; const auto = reduced ? 0 : setInterval(() => { if (document.hidden || scrollY > innerHeight) return; pick(btns[i = (i + 1) % btns.length].dataset.k); }, 4200);
 
-const load = i => new Promise(r => { const im = new Image(); im.decoding = 'async';
-  im.onload = () => { frames[i] = im; bar.firstChild.style.width = (++loaded / N * 100) + '%'; if (loaded === N) bar.style.opacity = 0; dirty = true; r(); };
-  im.onerror = r; im.src = `img/seq/${String(i).padStart(3, '0')}.webp`; });
-// coarse-to-fine so scrubbing works before everything arrives
-const order = []; for (const st of [20, 10, 5, 2, 1]) for (let i = 0; i < N; i += st) if (!order.includes(i)) order.push(i);
-load(0).then(async () => { const q = order.slice(1); await Promise.all(Array.from({ length: 6 }, async () => { while (q.length) await load(q.shift()); })); });
-const nearest = i => { for (let d = 0; d < N; d++) { if (frames[i - d]) return i - d; if (frames[i + d]) return i + d; } return -1; };
-
-let W = 0, H = 0, P = 0, Pt = 0, dirty = true, last = '';
-function resize() { const dpr = Math.min(devicePixelRatio, 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0); dirty = true; }
-addEventListener('resize', resize); resize();
-const read = () => { const r = hero.getBoundingClientRect(); Pt = clamp(-r.top / (r.height - innerHeight)); };
-addEventListener('scroll', read, { passive: true }); read();
-
-function tick(now) {
-  P = reduced ? Pt : lerp(P, Pt, .18);
-  const t = clamp((P - .06) / .84), e = ss(0, .5, t), s = ss(.55, 1, t), fi = Math.round(t * (N - 1)), mob = W < 720;
-  const k = nearest(fi), key = k + '|' + W + '|' + H;
-  if (k >= 0 && (key !== last || dirty)) {
-    const im = frames[k], iw = im.naturalWidth, ih = im.naturalHeight;
-    const sc = mob ? W / iw * lerp(lerp(1.25, 1.55, e), 1.2, s) : Math.min(W / iw, H / ih) * lerp(.82, 1.05, e);
-    const dw = iw * sc, dh = ih * sc;
-    const dx = (W - dw) / 2 + (mob ? 0 : -W * .24 * e * (1 - s));
-    const dy = (H - dh) / 2 + H * (mob ? .24 : .27) * (1 - e) + (mob ? -H * .1 * e : 0);
-    cx.clearRect(0, 0, W, H); cx.drawImage(im, dx, dy, dw, dh); last = key; dirty = false;
-    let prevY = 1e9;
-    tags.forEach((el, i) => {
-      const L = labels?.[k]?.[i]; if (!L) return;
-      let x = dx + L[0] * dw + 28, y = prevY = Math.min(dy + L[1] * dh, prevY - (mob ? 30 : 44));
-      if (mob) x = Math.min(x, W - el.offsetWidth - 8);
-      el.style.transform = `translate(${x}px, calc(${y}px - 50%))`;
-    });
-  }
-  phases[0].style.opacity = 1 - ss(.03, .12, P); phases[0].style.transform = `translateY(${-P * 300}px)`;
-  phases[1].style.opacity = ss(.2, .3, P) * (1 - ss(.5, .56, P));
-  phases[2].style.opacity = ss(.74, .84, P);
-  hint.style.opacity = 1 - ss(0, .05, P);
-  const lv = ss(.2, .28, P) * (1 - ss(.5, .56, P));
-  tags.forEach((el, i) => el.style.opacity = lv * ss(.18 + i * .02, .26 + i * .02, P));
-  lensTick?.(now / 1000, P);
-  requestAnimationFrame(tick);
+// ---------- explode player: click to take apart / put back together ----------
+const TAGS = [['Kasa', 'tek parça, yuvarlatılmış'], ['Devre kartı', '35 tuş / yarı'], ['Kontrolcü', 'USB-C · QMK / VIA'], ['Plaka', "switch'leri sabitler"], ['Switch', 'MX uyumlu, hot-swap'], ['Tuş takımı', 'Türkçe Q / F']];
+const player = document.getElementById('player'), vO = document.getElementById('vOpen'), vC = document.getElementById('vClose'), btn = document.getElementById('play'), poster = document.getElementById('poster');
+const tags = TAGS.map(([t, s], n) => { const el = document.createElement('div'); el.className = 'tag glass'; el.innerHTML = `<b>0${n + 1}</b>${t} <small>${s}</small>`; player.append(el); return el; });
+let L = null;
+// labels.json = projected layer anchors at the last frame, bottom layer first; keep tags at least one tag-height apart
+const place = () => { if (!L) return; const h = player.clientHeight, gap = innerWidth < 720 ? 22 : 46; let prev = 1e9;
+  tags.forEach((el, n) => { const y = prev = Math.min(L[n][1] * h, prev - gap); el.style.left = `calc(${L[n][0] * 100}% + 34px)`; el.style.top = y + 'px'; }); };
+fetch('img/labels.json').then(r => r.json()).then(j => { L = j; place(); }); addEventListener('resize', place);
+let open = false, busy = false;
+const showTags = on => tags.forEach((el, n) => setTimeout(() => el.classList.toggle('on', on), on ? n * 90 : 0));
+async function toggle() {
+  if (busy) return; busy = true; const v = open ? vC : vO, o = open ? vO : vC;
+  showTags(false); btn.textContent = open ? 'Birleşiyor…' : 'Parçalanıyor…';
+  if (reduced) { poster.src = open ? 'img/ex_first.webp' : 'img/ex_last.webp'; return done(); }
+  v.currentTime = 0;
+  try { await v.play(); } catch { poster.src = open ? 'img/ex_first.webp' : 'img/ex_last.webp'; return done(); }
+  v.classList.add('on'); o.classList.remove('on'); v.onended = done;
 }
-let lensTick = null;
-requestAnimationFrame(tick);
+function done() { open = !open; busy = false; btn.textContent = open ? 'Birleştir ↙' : 'Parçala ↗'; if (open) showTags(true); }
+btn.onclick = toggle;
+// preload when near, play once on first view: the page moves without scroll-scrubbing
+new IntersectionObserver((es, ob) => es.forEach(e => { if (e.isIntersecting) { vO.preload = vC.preload = 'auto'; vO.load(); vC.load(); ob.disconnect(); } }), { rootMargin: '600px' }).observe(player);
+new IntersectionObserver((es, ob) => es.forEach(e => { if (e.isIntersecting && !open) { setTimeout(toggle, 400); ob.disconnect(); } }), { threshold: .6 }).observe(player);
 
 // ---------- Glassen lens (desktop only): elastic glass orb refracting a Ğ ----------
 (async () => {
-  if (innerWidth < 720 || !document.createElement('canvas').getContext('webgl2')) return;
+  if (innerWidth < 900 || !document.createElement('canvas').getContext('webgl2')) return;
   try {
     const { createGlass } = await import('https://cdn.jsdelivr.net/npm/glassen@0.2.0/dist/index.js');
     const box = document.getElementById('lensbox'), orb = document.getElementById('orb'); box.hidden = false;
     const src = Object.assign(document.createElement('canvas'), { width: 512, height: 512 }), g = src.getContext('2d');
-    let version = 0, notify = () => {}, hover = false, lx = 0, ly = 0;
-    box.addEventListener('pointerenter', () => hover = true); box.addEventListener('pointerleave', () => hover = false);
+    let version = 0, notify = () => {};
     await createGlass(orb.querySelector('canvas'), { appearance: 'dark', refraction: 1, dispersion: 1, shadow: 0,
       source: { sample: () => ({ image: src, version }), subscribe: n => (notify = n, () => notify = () => {}) } });
-    lensTick = (t, P) => {
-      const size = box.offsetWidth;
-      if (!hover) { lx = innerWidth * (.86 + (reduced ? 0 : .03 * Math.sin(t * .4))); ly = innerHeight * (.3 + (reduced ? 0 : .04 * Math.sin(t * .55 + 1))); }
-      box.style.transform = `translate(${lx - size / 2}px, ${ly - size / 2}px)`; box.style.opacity = 1 - ss(.06, .12, P);
-      if (P > .15) return;
-      g.clearRect(0, 0, 512, 512);
-      g.save(); g.translate(256 + Math.sin(t * .9) * 26, 262 + Math.cos(t * .7) * 18); g.rotate(Math.sin(t * .5) * .12);
-      const gr = g.createLinearGradient(-150, -150, 150, 150); gr.addColorStop(0, '#ffd187'); gr.addColorStop(.5, '#ffb547'); gr.addColorStop(1, '#ff6b4a');
-      g.fillStyle = gr; g.font = '800 300px Unbounded, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('Ğ', 0, 20); g.restore();
-      version++; notify();
+    const draw = now => {
+      const t = reduced ? 0 : now / 1000;
+      if (scrollY < innerHeight) {
+        g.clearRect(0, 0, 512, 512);
+        g.save(); g.translate(256 + Math.sin(t * .9) * 26, 262 + Math.cos(t * .7) * 18); g.rotate(Math.sin(t * .5) * .12);
+        const gr = g.createLinearGradient(-150, -150, 150, 150); gr.addColorStop(0, '#ffd187'); gr.addColorStop(.5, '#ffb547'); gr.addColorStop(1, '#ff6b4a');
+        g.fillStyle = gr; g.font = '800 300px Unbounded, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('Ğ', 0, 20); g.restore();
+        version++; notify();
+      }
+      requestAnimationFrame(draw);
     };
+    requestAnimationFrame(draw);
   } catch (x) { console.warn('glass lens disabled:', x); document.getElementById('lensbox').hidden = true; }
 })();
 </script>
